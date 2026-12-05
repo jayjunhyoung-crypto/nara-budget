@@ -1,0 +1,781 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>나라살림 한눈에 | 대한민국 예산을 그래프로</title>
+<meta name="description" content="2027년 나라 예산 825조원이 어디에 쓰이는지 그래프로 한눈에 봐요. 분야별 예산, 내 세금 계산기, 국가채무, 2017년부터의 변화, 미국·일본·싱가포르 비교까지.">
+<meta name="theme-color" content="#0b3b8f">
+<link rel="canonical" href="https://jayjunhyoung-crypto.github.io/nara-budget/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="나라살림 한눈에">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:url" content="https://jayjunhyoung-crypto.github.io/nara-budget/">
+<meta property="og:title" content="나라살림 한눈에 | 2027년 825조원, 어디에 쓰일까?">
+<meta property="og:description" content="2027년 나라 예산 825조원이 어디에 쓰이는지 그래프로 한눈에 봐요. 분야별 예산, 내 세금 계산기, 국가채무, 2017년부터의 변화, 미국·일본·싱가포르 비교까지.">
+<meta property="og:image" content="https://jayjunhyoung-crypto.github.io/nara-budget/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="나라살림 한눈에, 2027년 나라살림 825조원 어디에 쓰일까">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="나라살림 한눈에 | 2027년 825조원, 어디에 쓰일까?">
+<meta name="twitter:description" content="2027년 나라 예산 825조원이 어디에 쓰이는지 그래프로 한눈에 봐요. 분야별 예산, 내 세금 계산기, 국가채무, 2017년부터의 변화, 미국·일본·싱가포르 비교까지.">
+<meta name="twitter:image" content="https://jayjunhyoung-crypto.github.io/nara-budget/og.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2064%2064%27%3E%3Crect%20width%3D%2764%27%20height%3D%2764%27%20rx%3D%2714%27%20fill%3D%27%230b3b8f%27%2F%3E%3Cpath%20d%3D%27M12%2030L32%2013L52%2030Z%27%20fill%3D%27%23fff%27%2F%3E%3Crect%20x%3D%2717%27%20y%3D%2732%27%20width%3D%2714%27%20height%3D%2720%27%20rx%3D%272%27%20fill%3D%27%23fff%27%2F%3E%3Crect%20x%3D%2733%27%20y%3D%2732%27%20width%3D%2714%27%20height%3D%279%27%20rx%3D%272%27%20fill%3D%27%238fb4ff%27%2F%3E%3Crect%20x%3D%2733%27%20y%3D%2743%27%20width%3D%2714%27%20height%3D%279%27%20rx%3D%272%27%20fill%3D%27%23ee4b54%27%2F%3E%3C%2Fsvg%3E">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@kfonts/nanum-square-round@0.2.0/index.css">
+<style>
+/* VOICE  work, plain 해요체 / plain English, a civic page anyone can read on a phone
+   IDEA   the nation's household ledger: what came in, where it went, who changed it, and how other countries compare
+   PICTURE 11 years of total spending as one climbing mass, this year at the summit
+   COLOUR Taegeuk blue ground for the first screen, white below, red for increases (Korean up), blue for cuts
+   TYPE   NanumSquareRound throughout, soft rounded strokes, heavy weights for figures
+   LAYOUT title across the top, figure row, wide chart; then ledger rows beside a tax calculator */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b0f19);--ink:light-dark(#0f1729,#e8ecf4);--mut:light-dark(#5b6475,#9aa4b8);--line:light-dark(#e4e8ef,#222a3b);--soft:light-dark(#f3f5f9,#131a29);--blue:light-dark(#2563d9,#4a82f2);--red:light-dark(#d7353f,#ee4b54);--hero:light-dark(#0b3b8f,#0a2763)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "나눔스퀘어라운드","NanumSquareRound",-apple-system,"Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif;overflow-x:clip;word-break:keep-all}
+.band{padding:clamp(28px,4vw,60px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2{letter-spacing:-.02em;line-height:1.15;text-wrap:balance;margin:0}
+h2{font-size:clamp(24px,3vw,32px);font-weight:800}
+.mut{color:var(--mut)}.small{font-size:14px}
+a{color:var(--blue)}
+.em{display:inline-grid;place-items:center;width:38px;height:38px;flex:none;border-radius:12px;background:color-mix(in srgb,var(--blue) 11%,transparent);font-size:22px;line-height:1;font-style:normal;font-family:'Apple Color Emoji','Segoe UI Emoji','Noto Color Emoji',sans-serif}
+.em.big{width:44px;height:44px;font-size:26px;border-radius:13px}
+.em.sm{width:auto;height:auto;background:none;font-size:18px;margin-right:6px;vertical-align:-2px;display:inline-block}
+.hero .em,.sh-hero .em{background:rgba(255,255,255,.16)}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<noscript><p style="padding:24px;font-size:16px">이 페이지를 보려면 자바스크립트를 켜 주세요. 2027년 대한민국 정부 총지출은 825조원이에요.</p></noscript>
+
+<style>
+.hero{background:var(--hero);color:#fff;padding-bottom:20px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:17px;letter-spacing:-.01em}
+.logo{width:36px;height:36px;flex:none;display:block}
+.ctrl{display:flex;gap:8px;flex-wrap:wrap}
+.seg{display:inline-flex;background:rgba(255,255,255,.12);border-radius:12px;padding:4px}
+.seg button{font:inherit;font-size:15px;font-weight:700;border:0;background:none;color:rgba(255,255,255,.75);padding:0 14px;height:40px;border-radius:9px;cursor:pointer}
+.seg button[aria-pressed=true]{background:#fff;color:#0b3b8f}
+.seg button:focus-visible,.ctabs button:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.ctabs{display:flex;gap:6px;overflow-x:auto;margin:0 0 clamp(18px,3vw,30px);padding:2px 0 4px;scrollbar-width:none}
+.ctabs::-webkit-scrollbar{display:none}
+.years{position:relative;display:flex;gap:6px;overflow-x:auto;margin:-10px 0 clamp(18px,3vw,28px);padding:2px 0 4px;scrollbar-width:none}
+.years::-webkit-scrollbar{display:none}
+.years button{flex:none;height:40px;min-width:52px;padding:0 10px;border-radius:11px;border:0;background:rgba(255,255,255,.1);color:rgba(255,255,255,.82);font:inherit;font-weight:700;font-size:14px;cursor:pointer;font-variant-numeric:tabular-nums}
+.years button:hover{background:rgba(255,255,255,.18)}
+.years button[aria-pressed=true]{background:#fff;color:#0b3b8f}
+.years button:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.ctabs button{flex:none;display:inline-flex;align-items:center;gap:6px;height:42px;padding:0 15px;border-radius:21px;border:1px solid rgba(255,255,255,.32);background:none;color:#fff;font:inherit;font-weight:700;font-size:15px;cursor:pointer}
+.ctabs button[aria-pressed=true]{background:#fff;color:#0b3b8f;border-color:#fff}
+.hero h1{font-size:clamp(30px,4.6vw,50px);font-weight:800;max-width:16em}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(10.5em,1fr));margin:clamp(20px,3vw,32px) 0 8px;padding-top:6px;border-top:1px solid rgba(255,255,255,.22)}
+.kpi{display:block;padding:12px 12px 10px;margin:4px 8px 0 -12px;border-radius:14px;color:#fff;text-decoration:none;font:inherit;text-align:left;background:none;border:0;transition:background .15s}
+a.kpi:hover,button.kpi:hover,.kpi:focus-visible{background:rgba(255,255,255,.1)}
+.kpi:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.kpi b{display:block;font-size:clamp(21px,3vw,32px);font-weight:800;letter-spacing:-.02em;line-height:1.25;font-variant-numeric:tabular-nums}
+.kpi span{font-size:14px;color:rgba(255,255,255,.78)}
+.kpi>span:last-child{display:block;line-height:1.45;margin-top:2px}
+.kpi .lab{display:flex;align-items:center;gap:8px;font-size:14px;color:rgba(255,255,255,.85);font-weight:700;margin-bottom:4px;line-height:1.3}
+.kpi .lab .em{width:34px;height:34px;font-size:20px;border-radius:10px}
+a.kpi .lab::after,button.kpi .lab::after{content:" ›";opacity:.7}
+.fig{position:relative;height:clamp(240px,34vw,340px);margin-top:8px;touch-action:pan-y}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.fig svg text{font:13px "나눔스퀘어라운드","NanumSquareRound",system-ui,sans-serif;fill:rgba(255,255,255,.72)}
+.fig svg .sum{font-size:16px;font-weight:800;fill:#fff;paint-order:stroke;stroke:var(--hero);stroke-width:4px}
+.tip{position:absolute;pointer-events:none;background:#fff;color:#0f1729;border-radius:10px;padding:8px 12px;font-size:14px;line-height:1.4;box-shadow:0 4px 14px rgba(0,0,0,.18);white-space:nowrap;opacity:0;transition:opacity .12s}
+.tip b{font-size:16px}
+.src{font-size:13px;color:rgba(255,255,255,.72);margin:6px 0 0}
+</style>
+<header class="band hero">
+ <div class="wrap">
+  <div class="top">
+   <div class="brand"><svg class="logo" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="rgba(255,255,255,.14)"/><path d="M12 30L32 13L52 30Z" fill="#fff"/><rect x="17" y="32" width="14" height="20" rx="2" fill="#fff"/><rect x="33" y="32" width="14" height="9" rx="2" fill="#8fb4ff"/><rect x="33" y="43" width="14" height="9" rx="2" fill="#ee4b54"/></svg><span id="brand">나라살림 한눈에</span></div>
+   <div class="ctrl">
+    <div class="seg" id="langSeg" role="group" aria-label="언어 Language"><button type="button" data-l="ko" aria-pressed="true">한국어</button><button type="button" data-l="en" aria-pressed="false">EN</button></div>
+   </div>
+  </div>
+  <nav class="ctabs" id="ctabs" aria-label="나라"></nav>
+  <div class="years" id="years" role="group" aria-label="연도"></div>
+  <h1 id="heroTitle">2027년 나라살림 825조원, 10년 만에 두 배</h1>
+  <div class="kpis" id="kpis"></div>
+  <div class="fig" id="trendFig"><svg id="trendSvg"></svg><div class="tip" id="trendTip"></div></div>
+  <p class="src" id="heroSrc"></p>
+ </div>
+</header>
+
+<style>
+.two{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+@media(max-width:900px){.two{grid-template-columns:minmax(0,1fr)}}
+.lead{margin:10px 0 20px;max-width:60ch}
+.rows{border-top:1px solid var(--line)}
+.row{display:grid;grid-template-columns:minmax(10em,13.5em) minmax(0,1fr) auto 12px;align-items:center;gap:12px;padding:12px 6px;border-bottom:1px solid var(--line);color:inherit;text-decoration:none}
+.row:hover{background:var(--soft)}
+.row:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.chev{color:var(--mut);font-size:22px;line-height:1}
+.row .nm{display:flex;align-items:center;gap:10px}
+.ol{display:block;font-size:13px;font-weight:400;color:var(--mut);line-height:1.35;margin-top:1px}
+.find{display:flex;align-items:center;gap:8px;background:var(--soft);border:1.5px solid transparent;border-radius:12px;padding:0 14px;height:48px;margin-bottom:12px}
+.find:focus-within{border-color:var(--blue)}
+.find input{flex:1;border:0;background:none;color:var(--ink);font:inherit;font-size:16px;outline:none;width:100%}
+.find svg{width:18px;height:18px;flex:none;fill:none;stroke:var(--mut);stroke-width:2;stroke-linecap:round}
+.find button{font:inherit;font-size:14px;border:0;background:none;color:var(--mut);cursor:pointer;min-height:44px;padding:0 4px}
+.empty{padding:18px 4px;color:var(--mut)}
+.ic{flex:none;width:34px;height:34px;border-radius:10px;background:color-mix(in srgb,var(--blue) 13%,transparent);color:var(--blue);display:inline-grid;place-items:center}
+.ic svg,.sh-ic svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.nm{font-weight:700;font-size:15px;line-height:1.3}
+.track{height:12px;position:relative}
+.bar{position:absolute;left:0;top:0;height:100%;background:var(--blue);border-radius:0 4px 4px 0;transition:width .5s ease}
+.row:hover .bar{filter:brightness(1.12)}
+.val{text-align:right;font-variant-numeric:tabular-nums;line-height:1.25}
+.val b{font-size:16px;white-space:nowrap}
+.val small{display:block;font-size:13px;white-space:nowrap}
+.up{color:var(--red)}.dn{color:var(--blue)}
+.note{font-size:14px;color:var(--mut);margin-top:14px}
+@media(max-width:600px){.row{grid-template-columns:minmax(0,1fr) auto 12px;row-gap:6px}.row .track{grid-column:1/-1;grid-row:2}}
+.calc{background:var(--soft);border-radius:18px;padding:clamp(18px,2.5vw,28px);position:sticky;top:16px}
+.calc h3{margin:0 0 4px;font-size:21px;letter-spacing:-.02em}
+.calc label{display:block;font-size:14px;font-weight:700;color:var(--mut);margin:14px 0 6px}
+.inp{display:flex;align-items:center;background:var(--bg);border:1.5px solid var(--line);border-radius:12px;padding:0 14px;height:52px}
+.inp:focus-within{border-color:var(--blue)}
+.inp input{flex:1;border:0;background:none;color:var(--ink);font:inherit;font-size:20px;font-weight:700;font-variant-numeric:tabular-nums;outline:none;width:100%}
+.pre{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:10px}
+.pre button{font:inherit;font-size:14px;font-weight:700;height:44px;padding:0 4px;white-space:nowrap;border-radius:20px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.pre button:hover{border-color:var(--blue)}
+.pre button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.big{font-size:clamp(22px,2.6vw,28px);font-weight:800;letter-spacing:-.02em;margin:18px 0 10px;line-height:1.3}
+.split{display:grid;gap:7px;font-size:14px}
+.split div{display:grid;grid-template-columns:minmax(8.5em,11.5em) minmax(0,1fr) auto;gap:10px;align-items:center}
+.split i{display:block;height:8px;background:var(--blue);border-radius:0 3px 3px 0;opacity:.85}
+.split a{color:inherit;text-decoration:none}.split a:hover{text-decoration:underline}
+.split em{font-style:normal;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+@media(max-width:900px){.calc{position:static}}
+</style>
+<main id="krMain">
+<section class="band" id="where">
+ <div class="wrap two">
+  <div>
+   <h2 id="whereTitle"></h2>
+   <p class="lead mut" id="whereLead"></p>
+   <label class="find" for="q"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="q" type="search" autocomplete="off"><button type="button" id="qx" hidden></button></label>
+   <div class="rows" id="rows"></div>
+   <p class="empty" id="qEmpty" hidden></p>
+   <p class="note" id="rowsNote"></p>
+  </div>
+  <aside class="calc" id="calc">
+   <h3 id="calcTitle"></h3>
+   <label for="taxIn" id="calcLabel"></label>
+   <div class="inp"><input id="taxIn" inputmode="numeric" autocomplete="off" value="3,000,000" aria-describedby="calcNote"><span class="mut" id="calcUnit">원</span></div>
+   <div class="pre" id="presets"></div>
+   <div class="big" id="calcBig"></div>
+   <div class="split" id="split"></div>
+   <p class="note" id="calcNote"></p>
+  </aside>
+ </div>
+</section>
+
+<style>
+.alt{background:var(--soft)}
+.div{margin-top:20px;border-top:1px solid var(--line)}
+.drow{display:grid;grid-template-columns:minmax(7em,11em) minmax(0,1fr) minmax(0,1fr) 7em;align-items:center;gap:0 10px;padding:9px 0;border-bottom:1px solid var(--line);font-size:15px}
+.drow .l{display:flex;justify-content:flex-end;border-right:1.5px solid var(--mut);height:14px}
+.drow .r{display:flex;justify-content:flex-start;height:14px}
+.drow .l i{background:var(--blue);border-radius:4px 0 0 4px;height:100%}
+.drow .r i{background:var(--red);border-radius:0 4px 4px 0;height:100%}
+.drow b{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.legend{display:flex;gap:18px;flex-wrap:wrap;font-size:14px;margin-top:12px;color:var(--mut)}
+.legend span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px;background:var(--c)}
+@media(max-width:600px){.drow{grid-template-columns:6.8em minmax(0,1fr) minmax(0,1fr) 6.2em;font-size:14px}}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:20px}
+.facts div{background:var(--bg);border-radius:14px;padding:14px 16px}
+.facts b{display:block;font-size:24px;font-weight:800;letter-spacing:-.02em;white-space:nowrap}
+.facts span{font-size:14px;color:var(--mut)}
+.more summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;min-height:52px;padding:0 18px;border-radius:14px;background:var(--soft);font-weight:700}
+.more summary::-webkit-details-marker{display:none}
+.more summary::after{content:"＋";color:var(--mut);font-weight:400}
+.more[open] summary::after{content:"－"}
+.more summary:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.gaps{display:grid;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));gap:16px;margin-top:20px}
+.gaps div{border-top:2px solid var(--ink);padding-top:12px}
+.gaps b{display:block;font-size:17px;margin-bottom:4px}
+.gaps p{margin:0;font-size:15px;color:var(--mut)}
+.srcs{margin:20px 0 0;padding:0;list-style:none;font-size:14px;display:grid;gap:8px}
+footer{border-top:1px solid var(--line);font-size:14px;color:var(--mut)}
+</style>
+<section class="band alt" id="assembly">
+ <div class="wrap two">
+  <div>
+   <h2 id="asmTitle"></h2>
+   <p class="lead mut" id="asmLead"></p>
+   <div class="facts" id="asmFacts"></div>
+  </div>
+  <div>
+   <div class="legend" id="asmLegend"></div>
+   <div class="div" id="diverge"></div>
+   <p class="note" id="asmNote"></p>
+  </div>
+ </div>
+</section>
+<section class="band" id="gaps">
+ <div class="wrap"><details class="more"><summary id="gapsSum"></summary><div class="gaps" id="gapsBody"></div><ul class="srcs" id="srcs"></ul></details></div>
+</section>
+</main>
+
+<style>
+.crow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;padding:12px 4px;border-bottom:1px solid var(--line)}
+.crow .nm{display:flex;align-items:center;gap:12px;font-size:16px}
+.crow .hint{display:block;font-size:13px;color:var(--mut);font-weight:400;margin-top:2px}
+.crow .val b{font-size:16px}
+.crow .track{grid-column:1/-1;height:10px}
+.pts{margin:0;padding:0;list-style:none;display:grid;gap:10px}
+.pts li{display:flex;align-items:flex-start;gap:12px;background:var(--soft);border-radius:14px;padding:14px 16px;font-size:15px}
+.cmpgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,26em),1fr));gap:clamp(20px,3vw,36px) clamp(24px,4vw,56px);margin-top:8px}
+.cm h3{display:flex;align-items:center;gap:10px;font-size:19px;margin:0 0 2px;letter-spacing:-.02em}
+.cm p{margin:0 0 6px;font-size:14px;color:var(--mut)}
+.cr{display:grid;grid-template-columns:7.5em minmax(0,1fr) auto;gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line);font-size:15px;font-weight:700}
+.cr .track{height:12px}
+.cr .track .bar{background:color-mix(in srgb,var(--blue) 45%,var(--soft))}
+.cr.me .track .bar{background:var(--blue)}
+.cr b{white-space:nowrap;text-align:right;font-variant-numeric:tabular-nums}
+.cr small{display:block;font-size:12px;color:var(--mut);font-weight:400;text-align:right}
+@media(max-width:600px){.cr{grid-template-columns:6.2em minmax(0,1fr) auto;font-size:14px}}
+</style>
+<main id="xMain" hidden>
+<section class="band">
+ <div class="wrap two">
+  <div>
+   <h2 id="xWhere"></h2>
+   <p class="lead mut" id="xLead"></p>
+   <div class="rows" id="xRows"></div>
+  </div>
+  <aside>
+   <h2 id="xNotesT" style="font-size:22px"></h2>
+   <ul class="pts" id="xNotes" style="margin-top:14px"></ul>
+  </aside>
+ </div>
+</section>
+<section class="band" style="padding-top:0"><div class="wrap"><details class="more"><summary id="xSrcT"></summary><ul class="srcs" id="xSrc"></ul></details></div></section>
+</main>
+<main id="cmpMain" hidden>
+<section class="band">
+ <div class="wrap">
+  <p class="lead mut" id="cmpLead" style="margin-top:0"></p>
+  <div class="cmpgrid" id="cmpGrid"></div>
+ </div>
+</section>
+<section class="band" style="padding-top:0"><div class="wrap"><details class="more"><summary id="cmpCavT"></summary><div class="gaps" id="cmpCav"></div><ul class="srcs" id="cmpSrc"></ul></details></div></section>
+</main>
+
+<style>
+.sheet{position:fixed;inset:0;z-index:50;background:rgba(6,12,28,.55);overflow-y:auto;overscroll-behavior:contain}
+.sh{background:var(--bg);min-height:100%}
+@media(min-width:900px){.sh{max-width:900px;margin:32px auto;min-height:0;border-radius:22px;overflow:hidden}}
+.sh-top{position:sticky;top:0;z-index:2;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:6px max(4vw,16px);background:var(--hero);color:rgba(255,255,255,.8);font-size:14px}
+.sh-top a{color:#fff;text-decoration:none;font-weight:700;font-size:16px;display:inline-flex;align-items:center;min-height:44px}
+.sh-top a:focus-visible,.pn a:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+.sh-hero{background:var(--hero);color:#fff;padding:8px max(4vw,16px) 28px}
+.sh-ic{width:60px;height:60px;border-radius:17px;background:rgba(255,255,255,.16);color:#fff;display:grid;place-items:center;margin-bottom:12px;font-size:34px;line-height:1}
+.sh-ic svg{width:28px;height:28px}
+.sh-hero h2{font-size:clamp(28px,4vw,40px);outline:none}
+.sh-big{font-size:clamp(34px,6vw,56px);font-weight:800;letter-spacing:-.03em;line-height:1.15;margin:10px 0 8px;display:flex;flex-wrap:wrap;align-items:baseline;column-gap:10px}
+.sh-big .n{white-space:nowrap}
+.sh-big small{font-size:16px;font-weight:700;color:rgba(255,255,255,.75);letter-spacing:0;white-space:nowrap}
+.sh-meta{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:15px;color:rgba(255,255,255,.85)}
+.sh-meta .w-up{color:#ffb0b6;font-weight:700}
+.sh-meta .w-dn{color:#b9d0ff;font-weight:700}
+.yb{display:grid;grid-template-columns:repeat(11,minmax(0,1fr));gap:4px;align-items:end;margin-top:12px}
+.ybar{position:relative;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;min-height:150px;border:0;background:none;padding:0;cursor:pointer;font:inherit;color:var(--mut);border-radius:6px}
+.ybar:hover i{filter:brightness(1.12)}
+.ybar:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.ybar i{display:block;width:100%;max-width:30px;background:color-mix(in srgb,var(--blue) 38%,var(--soft));border-radius:4px 4px 0 0}
+.ybar.on i{background:var(--blue)}
+.ybar .v{font-size:11px;font-weight:800;color:var(--ink);min-height:17px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.ybar .y{font-size:11px;margin-top:5px;font-variant-numeric:tabular-nums}
+.ybar.on .y{color:var(--ink);font-weight:800}
+.ybar.brk::before{content:"";position:absolute;left:-3px;top:10px;bottom:20px;border-left:1.5px dashed var(--mut)}
+.go{font:inherit;font-weight:700;color:var(--blue);background:var(--bg);border:1px solid var(--line);border-radius:12px;min-height:44px;padding:0 16px;margin-top:12px;cursor:pointer}
+.go:hover{border-color:var(--blue)}
+.sh-desc{margin:14px 0 0;max-width:62ch;color:rgba(255,255,255,.92)}
+.sh-sec{padding:26px max(4vw,16px);border-top:1px solid var(--line)}
+.sh-sec h3{margin:0 0 4px;font-size:21px;letter-spacing:-.02em;line-height:1.3;text-wrap:balance}
+.prow{display:grid;grid-template-columns:minmax(8em,14em) minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.prow .nm{display:flex;gap:12px;align-items:center}
+.prow .hint{display:block;font-size:13px;color:var(--mut);font-weight:400;margin-top:2px}
+.prow.oth .bar{background:var(--mut);opacity:.5}
+.tick{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--ink);opacity:.6;border-radius:1px}
+.key{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:13px;color:var(--mut);margin:10px 0 6px}
+.key i{display:inline-block;vertical-align:-1px;margin-right:6px}
+@media(max-width:600px){.prow{grid-template-columns:minmax(0,1fr) auto;row-gap:6px}.prow .track{grid-column:1/-1;grid-row:2}}
+.orgs{display:grid;grid-template-columns:repeat(auto-fill,minmax(10.5em,1fr));gap:8px;margin-top:12px}
+.orgs div{background:var(--soft);border-radius:14px;padding:12px 14px}
+.orgs b{font-size:15px}
+.orgs .ab{display:inline-block;font-style:normal;font-size:13px;font-weight:700;color:var(--blue);background:color-mix(in srgb,var(--blue) 12%,transparent);border-radius:6px;padding:1px 7px;margin-left:6px;vertical-align:1px;white-space:nowrap}
+.orgs span{display:block;margin-top:4px;font-size:14px;color:var(--mut);line-height:1.5}
+.movers{display:grid;grid-template-columns:repeat(auto-fit,minmax(12em,1fr));gap:12px;margin-top:18px}
+.movers div{background:var(--soft);border-radius:14px;padding:14px 16px;font-size:14px}
+.movers b{display:flex;align-items:center;gap:10px;font-size:19px;margin:6px 0}
+.progs{margin-top:10px;border-top:1px solid var(--line)}
+.progs div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;padding:11px 0;border-bottom:1px solid var(--line);font-size:15px}
+.progs small{display:block;font-size:13px;color:var(--mut);font-weight:400}
+.progs em{font-style:normal;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap;text-align:right}
+.pn{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:18px}
+.pn a{display:block;padding:12px 16px;border:1px solid var(--line);border-radius:14px;text-decoration:none;color:var(--ink);font-weight:700}
+.pn a span{display:block;font-size:13px;color:var(--mut);font-weight:400}
+.pn a:hover{border-color:var(--blue)}
+.pn a+a{text-align:right}
+.kv{border-top:1px solid var(--line);margin-top:10px}
+.kv div{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;padding:11px 0;border-bottom:1px solid var(--line);font-size:15px}
+.kv b{font-variant-numeric:tabular-nums;white-space:nowrap;text-align:right}
+.kv div>span{flex:1;min-width:0}
+.say{font-size:16px;margin:6px 0 0;max-width:60ch}
+.calcline{background:var(--soft);border-radius:14px;padding:14px 16px;margin-top:12px;font-size:15px;line-height:1.7}
+.calcline b{font-size:18px}
+.gbar{position:relative;height:34px;border-radius:8px;background:var(--soft);margin:14px 0 8px;overflow:hidden}
+.gbar i{position:absolute;left:0;top:0;bottom:0;background:var(--blue);border-radius:8px 0 0 8px}
+.gbar span{position:absolute;top:50%;transform:translateY(-50%);font-size:14px;font-weight:700}
+.s2{display:flex;height:26px;border-radius:8px;overflow:hidden;margin:14px 0 10px;gap:2px}
+.s2 i{display:block;height:100%}
+.brow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;padding:10px 0;border-bottom:1px solid var(--line)}
+.brow .nm{font-size:15px;display:flex;gap:12px;align-items:center}
+.brow .hint{display:block;font-size:13px;color:var(--mut);font-weight:400}
+.brow b{font-variant-numeric:tabular-nums;white-space:nowrap;text-align:right}
+.brow .track{grid-column:1/-1;height:10px}
+</style>
+<div class="sheet" id="sheet" hidden>
+ <div class="sh" role="dialog" aria-modal="true" aria-labelledby="shTitle">
+  <div class="sh-top"><a href="#list" id="shBack"></a><span id="shPos"></span></div>
+  <div id="shBody"></div>
+ </div>
+</div>
+
+<footer class="band"><div class="wrap" id="foot"></div></footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let lang='ko',year=2027,country='kr';
+try{lang=localStorage.getItem('nara-lang')==='en'?'en':'ko';const y=Number(localStorage.getItem('nara-year'));if(y>=2017&&y<=2027)year=y;const c=localStorage.getItem('nara-country');if(['kr','us','jp','sg','cmp'].includes(c))country=c}catch(e){}
+const E=()=>lang==='en';
+const L=(k,e)=>E()?e:k;
+const nf=(v,d=0)=>Number(v).toLocaleString(E()?'en-US':'ko-KR',{minimumFractionDigits:d,maximumFractionDigits:d});
+
+// ---------- money formatting ----------
+function kor(n){n=Math.abs(n);let j=Math.floor(n/1e12),o=Math.round((n-j*1e12)/1e8);if(o>=1e4){j++;o-=1e4}
+ if(j)return nf(j)+'조'+(o?' '+(o%1000===0?o/1000+'천':nf(o))+'억':'');
+ if(n>=1e10)return nf(Math.round(n/1e8))+'억';
+ const ok=Math.floor(n/1e8),m=Math.round((n-ok*1e8)/1e4);return ((ok?nf(ok)+'억':'')+(m?(ok?' ':'')+nf(m)+'만':''))||'0'}
+function enN(n,s){n=Math.abs(n);return n>=1e12?s+nf(n/1e12,n<1e13?2:1)+'T':n>=1e9?s+nf(n/1e9,1)+'B':n>=1e6?s+nf(n/1e6,2)+'M':s+nf(n,0)}
+const CUR={KRW:['원','₩'],USD:[' 달러','$'],JPY:[' 엔','¥'],SGD:[' 싱가포르달러','S$']};
+const M=(n,c='KRW',u=true)=>E()?enN(n,CUR[c][1]):(c!=='KRW'&&Math.abs(n)<1e6?nf(Math.round(Math.abs(n)/100)*100):kor(n))+(u?CUR[c][0]:'');
+const rs=n=>{const a=Math.abs(n),q=a>=1e14?1e12:a>=1e12?1e11:a>=1e10?1e8:1;return Math.round(n/q)*q};
+const Ma=(n,c='KRW',u=true)=>M(rs(n),c,u);
+const S=(n,c='KRW',u=false)=>(n>0?'+':n<0?'−':'')+M(n,c,u);
+const kj=(v,u=true)=>M(v*1e12,'KRW',u), krw=(e,u=true)=>M(e*1e8,'KRW',u);
+const wonCalc=w=>E()?'₩'+nf(Math.round(w/100)*100):nf(Math.round(w/100)*100)+'원';
+
+// ---------- Korea data ----------
+const TREND=[[2017,400.5],[2018,428.8],[2019,469.6],[2020,512.3],[2021,558.0],[2022,607.7],[2023,638.7],[2024,656.6],[2025,673.3],[2026,727.9],[2027,825.0]];
+const POP=51075282;
+const YRS=TREND.map(d=>d[0]);
+// 12대 분야 본예산 2017~2025 (조원), 그해 분류 기준. 국회예산정책처 「NABO Focus 제29호」, 「2024 대한민국 재정」, 「2026년도 예산안 검토보고」
+const SECY={welfare:[129.5,144.7,161.0,180.5,199.7,217.7,226.0,242.9,248.7],admin:[63.3,69.0,76.6,79.0,84.7,98.1,112.2,110.5,110.7],edu:[57.4,64.2,70.6,72.6,71.2,84.2,96.3,89.8,98.5],defense:[40.3,43.2,46.7,50.2,52.8,54.6,57.0,59.4,61.2],industry:[16.0,16.3,18.8,23.7,28.6,31.3,26.0,28.0,28.2],rnd:[19.5,19.7,20.5,24.2,27.4,29.8,31.1,26.5,29.6],agri:[19.6,19.7,20.0,21.5,22.7,23.7,24.4,25.4,25.9],safety:[18.1,19.1,20.1,20.8,22.3,22.3,22.9,24.4,25.0],soc:[22.1,19.0,19.8,23.2,26.5,28.0,25.0,26.4,25.4],env:[6.9,6.9,7.4,9.0,10.6,11.9,12.2,12.5,13.0],culture:[6.9,6.5,7.2,8.0,8.5,9.1,8.6,8.7,8.8],diplomacy:[4.6,4.7,5.1,5.5,5.7,6.0,6.4,7.5,7.7]};
+// 국가채무 결산 (조원, GDP 대비 %). e-나라지표, 2025년은 정부 잠정치
+const DEBTY={2017:[660.2,34.1],2018:[680.5,33.9],2019:[723.2,35.4],2020:[846.6,41.1],2021:[970.7,43.7],2022:[1067.4,45.9],2023:[1126.8,46.8],2024:[1175.0,46.0],2025:[1304.5,49.0]};
+// 연말 주민등록인구
+const POPY={2017:51778544,2018:51826059,2019:51849861,2020:51829023,2021:51638809,2022:51439038,2023:51325329,2024:51217221,2025:51117378};
+const popY=y=>POPY[y]||POP;
+const totY=y=>y===2016?386.4:TREND.find(d=>d[0]===y)[1];
+const YR=y=>YEAR[y]||{total:totY(y),prev:totY(y-1),debt:DEBTY[y][0],debtGdp:DEBTY[y][1],actual:true};
+const secsY=y=>((y%4===0)?366:365)*86400;
+const YEAR={2027:{total:825.0,prev:727.9,debt:1509.5,debtGdp:48.0},2026:{total:727.9,prev:673.3,debt:1413.8,debtGdp:51.6}};
+// [이름, 2026 본예산, 2027 정부안, 2027 확정, 설명, EN 이름, EN 설명] 조원
+const SEC=[
+ ['보건·복지·고용',264.4,289.0,290.3,'연금, 건강보험, 기초생활보장, 실업급여 같은 복지에 써요','Health, welfare & jobs','Pensions, health insurance, basic livelihood and unemployment benefits'],
+ ['일반·지방행정',121.4,149.0,149.8,'지자체에 나눠 주는 돈과 나랏빚 이자가 대부분이에요','General & local admin','Mostly grants to local governments and interest on national debt'],
+ ['교육',99.9,110.7,112.4,'약 7할은 시도교육청으로 내려가요','Education','About 70% goes to provincial education offices'],
+ ['국방',67.7,73.3,72.7,'군 운영, 무기 도입, 군인연금에 써요','Defense','Running the military, buying weapons, military pensions'],
+ ['산업·중소기업·에너지',31.8,41.2,41.0,'산업 육성, 중소기업 지원, 에너지에 써요','Industry, SMEs & energy','Industrial policy, small business support and energy'],
+ ['R&D',35.5,39.5,39.4,'정부가 지원하는 연구개발이에요','R&D','Government-funded research and development'],
+ ['농림·수산·식품',28.0,30.7,31.6,'농어가 지원과 농산물 수급에 써요','Farming, fisheries & food','Support for farmers and fishers, food supply'],
+ ['공공질서·안전',27.3,28.8,29.1,'경찰, 법원, 교정, 재난 안전에 써요','Public order & safety','Police, courts, prisons and disaster safety'],
+ ['SOC',27.7,28.9,28.9,'도로, 철도, 항만, 공항을 짓고 관리해요','Infrastructure (SOC)','Building and maintaining roads, rail, ports and airports'],
+ ['환경',13.9,14.6,14.6,'상하수도, 대기, 기후 대응에 써요','Environment','Water and sewage, air quality, climate action'],
+ ['문화·체육·관광',9.6,11.6,11.7,'문화예술, 체육, 관광, 문화유산에 써요','Culture, sports & tourism','Arts, sports, tourism and heritage'],
+ ['외교·통일',7.0,7.1,null,'대사관, 해외 원조, 남북협력에 써요','Diplomacy & unification','Embassies, foreign aid, inter-Korean cooperation']
+];
+const KEYS=['welfare','admin','edu','defense','industry','rnd','agri','safety','soc','env','culture','diplomacy'];
+const sn=i=>E()?SEC[i][5]:SEC[i][0];
+const SEMO={welfare:'🤲',admin:'🏛️',edu:'🎓',defense:'🪖',industry:'🏭',rnd:'🔬',agri:'🌾',safety:'👮',soc:'🛣️',env:'🌳',culture:'🎨',diplomacy:'🌏',total:'💰','per-person':'👤','per-second':'⏱️',debt:'🧾'};
+const popT=n=>E()?(Math.round(n/1e5)/10).toLocaleString('en-US')+'M people':kor(n)+'명';
+// 부문: [이모지, 이름, 설명, 2026 본예산, 2027 정부안, EN 이름, EN 설명] 억원 / 사업: [이름, 2027 정부안, 2026, 꼬리표, EN 이름, EN 꼬리표] 억원
+const DET={
+ welfare:{parts:[['👵','공적연금','국민·공무원·사학연금',922824,986370,'Public pensions','National, civil-servant and teacher pensions'],['🏠','주택','공공임대, 전세·구입자금 융자',383986,439755,'Housing','Public rental homes, housing loans'],['🧓','노인','기초연금, 노인일자리, 장기요양 등',290922,318450,'Older people','Basic pension, senior jobs, long-term care'],['🍚','기초생활보장','생계·의료·주거급여 등',239868,287510,'Basic livelihood','Living, medical and housing benefits'],['💼','고용','실업급여, 직업훈련, 일자리 지원 등',249703,257458,'Employment','Unemployment benefits, job training'],['🏥','건강보험','건강보험 재정 지원',143241,154662,'Health insurance','Support for the health insurance fund'],['👷','노동','산재보험, 체불임금 지원 등',118990,123185,'Labor','Workplace injury insurance, unpaid wages'],['🎖️','보훈','국가유공자 보상금 등',67747,73220,'Veterans','Compensation for veterans'],['🤝','취약계층지원','장애인·저소득층 지원 등',65063,72839,'Vulnerable groups','Support for disabled and low-income people'],['👶','아동·보육','아동수당, 보육 지원 등',61164,68325,'Children & childcare','Child allowance, childcare'],['🩺','보건의료','공공·필수의료, 감염병 대응 등',52213,55986,'Healthcare','Public healthcare, infectious diseases'],['👨‍👩‍👧','성평등·가족·청소년','한부모·청소년 지원 등',19673,20800,'Gender equality, family & youth','Single parents, youth'],['📋','사회복지일반','',12170,13767,'Welfare (general)',''],['💊','식품의약안전','',8348,8919,'Food & drug safety',''],['📋','고용노동일반','',8261,8976,'Labor admin (general)','']],
+  progTitle:['큰 부처와 사업','Big ministries & programs'],progNote:['부처 전체 예산에는 다른 분야 몫도 섞여 있어요.','Ministry totals include money from other sectors.'],
+  progs:[['보건복지부 전체',1533397,1374949,'국회 확정','Ministry of Health and Welfare (total)','Final'],['고용노동부 전체',389537,376761,'정부안','Ministry of Employment and Labor (total)','Proposal'],['지역필수의료 특별회계',12614,null,'2027년 신설, 정부안','Regional essential healthcare account','New in 2027, proposal']],
+  src:[['복지부 확정 보도','https://m.sedaily.com/article/20122431'],['고용부 예산안 보도','https://news.tf.co.kr/read/life/2360334.htm'],['지역필수의료 특별회계','https://www.korea.kr/news/policyNewsView.do?newsId=148971270']]},
+ admin:{parts:[['🏘️','지방행정·재정지원','지방교부세 등',725339,891142,'Local government support','Local allocation tax grants'],['💳','재정·금융','나랏빚 이자, 정책금융 등',413703,515596,'Fiscal & financial','Debt interest, policy finance'],['🏢','일반행정','중앙행정기관 운영 등',36684,42217,'General administration','Running central ministries'],['🖥️','정부자원관리','전자정부, 정부 전산망 등',16408,19150,'Government IT','E-government, state networks'],['🗳️','입법·선거관리','국회, 선거관리위원회',12993,13136,'Legislature & elections','National Assembly, election commission'],['🏛️','국정운영','대통령실, 국무조정 등',8530,9157,'State affairs','Presidential office, coordination']],
+  progs:[['지방교부세',771898.67,null,'지자체에 나눠 주는 돈','Local allocation tax','Grants to local governments'],['지방주도성장',85005,null,'2027년 신설','Local-led growth','New in 2027'],['청년미래적금',17011,7446,'','Youth Future Savings',''],['지역사랑상품권 발행 지원',14500,null,'','Local currency vouchers',''],['한국자산관리공사 출자',12000,null,'2027년 신설','Capital for KAMCO','New in 2027'],['국민성장펀드',10000,10000,'','National Growth Fund',''],['지방소멸대응기금',10000,null,'','Fund against local depopulation',''],['한국판 전략형 국부펀드 지원',5000,null,'2027년 신설','Strategic sovereign fund','New in 2027']]},
+ edu:{parts:[['🏫','영유아·초중등교육','교육청으로 가는 교부금 포함',821165,897354,'Early childhood & schools','Includes grants to education offices'],['🎓','고등교육','대학 지원, 국가장학금 등',162965,193014,'Higher education','Universities, national scholarships'],['📚','평생·직업교육','',13427,15206,'Lifelong & vocational',''],['📋','교육일반','',1677,1803,'Education (general)','']],
+  progs:[['지방교육재정교부금',788718,716687,'시도교육청으로 가는 돈','Local education grants','Grants to education offices'],['거점국립대 혁신사업',7943.5,null,'','Flagship national universities',''],['지방국립대 미래인재성장자금',6910,null,'','Regional national university talent fund',''],['이공학 학술연구기반 구축',6468.95,null,'','Science & engineering research base',''],['사립대 이공계 인프라 구축',6000,null,'','Private university STEM facilities',''],['산학연협력 고도화',5518.85,null,'','Industry-academia cooperation',''],['영유아 보육·교육 지원',5269.08,null,'교사 대 아동 비율 개선','Early childhood care & education','Better teacher-child ratios']]},
+ defense:{parts:[['🪖','전력운영','장병 급여·급식, 군수, 군인연금',472318,500416,'Force operations','Soldier pay and meals, logistics, military pensions'],['✈️','방위력개선','무기 구매와 개발',199544,227112,'Weapons acquisition','Buying and developing weapons'],['📝','병무행정','징병과 병역 관리',5178,5249,'Military service admin','Conscription']],
+  progs:[['군수 지원과 협력',80174,null,'','Logistics support',''],['항공기 사업',65662,null,'','Aircraft programs',''],['방위사업 정책 지원',46230,null,'','Acquisition support',''],['기동화력 사업',34703,null,'','Ground combat systems',''],['군사시설 건설과 운영',33155,null,'','Military facilities',''],['유도무기 사업',31689,null,'','Guided missiles',''],['장병 보건과 복지',29725,null,'','Soldier health & welfare',''],['지휘정찰 사업',24393,null,'','Command & reconnaissance',''],['함정 사업',21540,null,'','Naval vessels','']]},
+ industry:{parts:[['🏪','중소기업·소상공인육성','정책자금 융자, 소상공인 지원 등',118916,112285,'SMEs & small merchants','Policy loans, small merchant support'],['🏭','산업혁신지원','산업 경쟁력, 반도체·소부장 지원 등',82667,111204,'Industrial innovation','Competitiveness, chips and materials'],['⚡','에너지·자원개발','에너지 전환, 전력망, 자원 확보 등',52738,102834,'Energy & resources','Energy transition, power grid, resources'],['🚀','창업·벤처','창업 지원, 벤처 투자 등',39512,57743,'Startups & ventures','Startup support, venture investment'],['🚢','무역·투자유치','수출 지원, 외국인 투자 유치',11591,14344,'Trade & investment','Export support, attracting investment'],['📋','산업·중소기업일반','',8060,8766,'Industry (general)',''],['💡','지식재산일반','',4106,4672,'Intellectual property','']],
+  progs:[['중소기업 기술개발 지원',31840,null,'','SME technology development',''],['산업경쟁력 기반 구축',30742,null,'','Industrial competitiveness base',''],['소재·부품·장비 경쟁력 강화',19109,null,'','Materials, parts & equipment',''],['주력산업 진흥',13738,null,'','Key industries',''],['신산업 진흥',11950,null,'','New industries',''],['반도체산업 경쟁력 강화',5830,null,'','Semiconductors',''],['모두의 창업 프로젝트',4000,null,'','Startups for All','']],
+  src:[['모두의 창업 프로젝트','https://korea.kr/news/policyFocusList.do?pkgId=49500845']]},
+ rnd:{parts:[['🔬','과학기술연구개발','기초·원천 연구',64347,78085,'Science & tech R&D','Basic research'],['🏭','산업혁신지원','',54945,59467,'Industrial innovation',''],['✈️','방위력개선','무기 연구개발',58396,58892,'Weapons acquisition','Weapons R&D'],['🧪','과학기술연구지원','',46671,56960,'Research support',''],['🏪','중소기업·소상공인육성','',21890,25518,'SMEs & small merchants',''],['🎓','고등교육','대학 연구 지원',14997,16400,'Higher education','University research'],['📡','정보통신','',13880,15893,'ICT',''],['🩺','보건의료','',13753,13565,'Healthcare',''],['⚡','에너지·자원개발','',10887,12014,'Energy & resources',''],['📦','물류 등 기타','',11412,11255,'Logistics & other',''],['🌾','농업·농촌','',10353,10408,'Farming & rural','']],total:[354978,394888],other:['➕','그 밖의 부문','작은 부문 여러 개를 합친 값','Other areas','Several smaller areas combined'],
+  note:['R&D는 다른 분야 예산 중 연구개발비를 모아 본 것이라 부문 이름이 다른 분야와 겹쳐요.','R&D collects research spending from other sectors, so its areas overlap with them.'],progs:[]},
+ agri:{parts:[['🌾','농업·농촌','직불금, 쌀·농산물 수급, 농촌 개발',203191,225021,'Farming & rural','Direct payments, rice and crop supply, rural development'],['🐟','수산·어촌','어업인 지원, 어촌 개발',34794,39301,'Fisheries','Support for fishers and fishing villages'],['🌲','임업·산촌','산림 관리, 산불 대응',32132,32752,'Forestry','Forests, wildfires'],['🍱','식품업','식품산업 육성',10198,9779,'Food industry','Food industry']],
+  progs:[['농가 경영 안정',56469,null,'','Farm income stabilization',''],['공익기능증진 직불금',30615,null,'','Public-interest direct payments',''],['농촌 복지와 지역 활성화',28094,null,'','Rural welfare & revitalization',''],['양곡 관리',26194,null,'','Grain management',''],['농산물 수급 안정과 유통',22993,null,'','Crop supply & distribution',''],['농업 생산기반 정비',21663,null,'','Farm infrastructure',''],['농어촌 기본소득 시범사업',11658,null,'','Rural basic income pilot',''],['산림 재난 관리',9906,null,'','Forest disaster management','']]},
+ safety:{parts:[['👮','경찰','경찰 인건비와 치안 활동',147037,154058,'Police','Police pay and operations'],['⚖️','법무','검찰, 교정시설, 출입국 등',49349,56544,'Justice','Prosecution, prisons, immigration'],['🏛️','법원·헌재','법원과 헌법재판소 운영',26701,28186,'Courts','Courts and Constitutional Court'],['🚤','해경','해양경찰',21047,22257,'Coast guard','Korea Coast Guard'],['🚒','재난관리','재난 예방과 대응',28855,21813,'Disaster management','Disaster prevention and response'],['🔍','중대범죄수사','2027년 새로 생긴 부문',0,4724,'Serious crime investigation','New in 2027']],
+  progs:[['경찰 행정 지원',130645,null,'','Police administration',''],['법무·검찰 행정 지원',30196,null,'','Justice & prosecution admin',''],['안전 관리',12657,null,'','Safety management',''],['법무 활동',8681,null,'','Legal services',''],['교정 활동',6183,null,'','Corrections',''],['치안 인프라 구축',5341,null,'','Policing infrastructure',''],['해양 경비 체계 강화',4852,null,'','Maritime security',''],['재난 관리',2740,null,'','Disaster management',''],['중대범죄 수사 활동',2173,null,'2027년 신설','Serious crime investigation','New in 2027']]},
+ soc:{parts:[['🚆','철도·도시철도','일반·광역·도시철도 건설과 운영',89496,83679,'Rail & subways','Building and running railways'],['📦','물류 등 기타','',40993,59315,'Logistics & other',''],['🛣️','도로','고속도로·국도 건설과 관리',62985,52888,'Roads','Highways and national roads'],['🏙️','지역·도시','지역 개발, 도시 재생 등',22663,30799,'Regional & urban','Regional development, urban renewal'],['💧','수자원','댐, 하천, 홍수 예방',23824,26011,'Water resources','Dams, rivers, flood prevention'],['⚓','해운·항만','항만 건설과 해운 지원',21502,23357,'Shipping & ports','Ports and shipping'],['✈️','항공·공항','공항 건설과 관리',13481,10579,'Aviation & airports','Airports'],['🏭','산업단지','',2519,2045,'Industrial parks','']],
+  progs:[['철도 안전과 운영',46474,null,'','Rail safety & operations',''],['도로 관리',23077,null,'','Road maintenance',''],['일반철도 건설',20299,null,'','Railway construction',''],['국도 건설',12335,null,'','National roads',''],['고속도로 건설',8189,null,'','Highways',''],['일반공항 건설과 관리',8046,null,'','Airports',''],['광역철도 건설',8019,null,'','Regional rail',''],['도시철도 건설',5369,null,'','Subways','']]},
+ env:{parts:[['💧','물환경','상하수도, 수질 관리',58007,56530,'Water environment','Water supply, sewage, water quality'],['🌫️','기후대기·환경안전','무공해차 보급, 미세먼지, 화학 안전 등',43289,49414,'Climate, air & chemicals','Zero-emission vehicles, fine dust, chemical safety'],['♻️','자원순환·환경경제','재활용, 폐기물 관리',17747,19360,'Recycling & waste','Recycling, waste'],['🏞️','자연환경','국립공원, 생태 보전',9156,8981,'Nature','National parks, ecosystems'],['📋','환경일반','',6339,6411,'Environment (general)',''],['🌊','해양환경','해양 오염 관리',4598,5640,'Marine environment','Marine pollution']],
+  progs:[['무공해차 보급',30090,22845,'','Zero-emission vehicles',''],['가습기살균제 피해자 지원',2634,null,'','Humidifier disinfectant victims','']]},
+ culture:{parts:[['🎨','문화예술','예술 지원, 콘텐츠 산업 등',45656,59372,'Arts & culture','Arts support, content industry'],['⚽','체육','생활·전문 체육',17009,18333,'Sports','Community and elite sports'],['🧳','관광','관광 진흥',14827,17580,'Tourism','Promoting tourism'],['🏯','국가유산','문화유산 보존과 활용',14994,16645,'Heritage','Preserving heritage'],['📋','문화·관광일반','',4046,4167,'Culture (general)','']],
+  progNote:['이 분야 사업은 예술인 지원만 확인했어요.','Only artist-support programs are listed for this sector.'],progs:[['예술인 생활안정자금 융자',600,null,'','Living-cost loans for artists',''],['예술인 산재보험·국민연금 지원',311,null,'','Insurance & pension support for artists',''],['지역 신진·유망 예술인 창작지원',215,null,'2027년 신설','Grants for emerging artists','New in 2027']],
+  src:[['예술인 지원 예산','https://korea.kr/news/policyFocusList.do?pkgId=49500845']]},
+ diplomacy:{parts:[['🤝','외교·통상','대사관, 해외 원조(ODA)',57576,58246,'Diplomacy & trade','Embassies, foreign aid (ODA)'],['🕊️','통일','남북협력, 인도적 지원 등',12819,12956,'Unification','Inter-Korean cooperation, humanitarian aid']],
+  progTitle:['큰 부처와 사업','Big ministries & programs'],progs:[['외교부 전체',36093,null,'국회 확정','Ministry of Foreign Affairs (total)','Final'],['대외경제협력 지원',18356,null,'','Economic development cooperation',''],['국제개발협력',13881,null,'','International development',''],['인도적 문제 해결',5857,null,'','Humanitarian issues',''],['남북관계 기반 구축',4169,null,'','Inter-Korean relations',''],['재외동포 지원',1099,null,'','Overseas Koreans','']],
+  src:[['외교부 확정 보도','https://www.djournal.co.kr/news/article.html?no=135320']]}
+};
+// [이름, 하는 일, 약칭, EN 이름, EN 하는 일]
+const ORG={
+ welfare:[['보건복지부','복지, 연금, 건강보험','복지부','Ministry of Health and Welfare','Welfare, pensions, health insurance'],['고용노동부','일자리, 실업급여','노동부','Ministry of Employment and Labor','Jobs, unemployment benefits'],['국토교통부','공공임대, 주거 지원','국토부','Ministry of Land, Infrastructure and Transport','Public housing'],['국가보훈부','국가유공자 보상','보훈부','Ministry of Patriots and Veterans Affairs','Veterans compensation'],['성평등가족부','한부모·청소년 지원 (옛 여가부)','','Ministry of Gender Equality and Family','Single parents and youth'],['질병관리청','감염병, 예방접종','질병청','Disease Control and Prevention Agency','Infectious diseases, vaccines'],['식품의약품안전처','식품·의약품 안전','식약처','Ministry of Food and Drug Safety','Food and drug safety']],
+ admin:[['행정안전부','지자체 지원, 지방교부세','행안부','Ministry of the Interior and Safety','Local government support'],['재정경제부','세금, 나랏돈 관리 (옛 기재부)','재경부','Ministry of Finance and Economy','Taxes, treasury, national debt'],['기획예산처','나라 예산 편성 (2026년 신설)','기획처','Ministry of Planning and Budget','Drafts the national budget (since 2026)'],['금융위원회','정책금융, 서민금융','금융위','Financial Services Commission','Policy and consumer finance'],['국회와 선거관리위원회','입법, 선거 관리','선관위','National Assembly & Election Commission','Legislation, elections']],
+ edu:[['교육부','교육 정책, 장학금, 대학','','Ministry of Education','Education policy, scholarships, universities'],['시도교육청','초·중·고 운영 (지역 교육 기관)','교육청','Provincial education offices','Run local schools']],
+ defense:[['국방부','군 운영, 장병 급여','','Ministry of National Defense','Armed forces, soldier pay'],['방위사업청','무기 구매·개발','방사청','Defense Acquisition Program Administration','Weapons procurement'],['병무청','징병, 병역 관리','','Military Manpower Administration','Conscription']],
+ industry:[['산업통상부','산업 육성, 수출·통상','산업부','Ministry of Trade and Industry','Industry, exports, trade'],['중소벤처기업부','중소기업, 소상공인, 창업','중기부','Ministry of SMEs and Startups','Small businesses, startups'],['기후에너지환경부','전력, 에너지','기후부','Ministry of Climate, Energy and Environment','Power and energy'],['지식재산처','특허, 상표 (옛 특허청)','','Intellectual property office','Patents, trademarks']],
+ rnd:[['과학기술정보통신부','R&D 총괄, AI, 통신','과기정통부','Ministry of Science and ICT','Leads R&D, AI, telecom'],['우주항공청','우주항공 연구','우주청','Korea AeroSpace Administration','Space and aviation research'],['여러 부처','부처마다 자기 분야 R&D','','Other ministries','Each ministry funds its own R&D']],
+ agri:[['농림축산식품부','농업, 축산, 식품','농식품부','Ministry of Agriculture, Food and Rural Affairs','Farming, livestock, food'],['해양수산부','수산업, 어촌','해수부','Ministry of Oceans and Fisheries','Fisheries'],['산림청','숲 관리, 산불 대응','','Korea Forest Service','Forests, wildfires'],['농촌진흥청','농업 기술 연구','농진청','Rural Development Administration','Farm technology research']],
+ safety:[['경찰청','치안, 범죄 수사','','Korean National Police Agency','Policing, investigations'],['법무부','교정, 출입국, 법률','','Ministry of Justice','Prisons, immigration, legal affairs'],['공소청','기소 (옛 검찰청)','','Public Prosecution Service','Prosecution (replaced the old prosecutors’ office)'],['중대범죄수사청','중대 범죄 수사 (2026년 신설)','중수청','Serious Crimes Investigation Agency','Serious crime investigation (since 2026)'],['법원과 헌법재판소','재판','헌재','Courts & Constitutional Court','Judiciary'],['해양경찰청','바다 치안, 구조','해경','Korea Coast Guard','Maritime policing, rescue'],['소방청','화재, 구조, 구급','','National Fire Agency','Fire, rescue, ambulance']],
+ soc:[['국토교통부','도로, 철도, 공항','국토부','Ministry of Land, Infrastructure and Transport','Roads, rail, airports'],['해양수산부','항만, 해운','해수부','Ministry of Oceans and Fisheries','Ports, shipping'],['행정중심복합도시건설청','세종시 건설','행복청','Sejong City construction agency','Building Sejong City'],['새만금개발청','새만금 개발','','Saemangeum Development Agency','Saemangeum development']],
+ env:[['기후에너지환경부','환경, 기후, 물 관리 (옛 환경부)','기후부','Ministry of Climate, Energy and Environment','Environment, climate, water'],['해양수산부','바다 환경','해수부','Ministry of Oceans and Fisheries','Marine environment']],
+ culture:[['문화체육관광부','문화예술, 체육, 관광','문체부','Ministry of Culture, Sports and Tourism','Arts, sports, tourism'],['국가유산청','문화유산 보존 (옛 문화재청)','','Korea Heritage Service','Heritage preservation']],
+ diplomacy:[['외교부','외교, 대사관, 해외 원조','','Ministry of Foreign Affairs','Diplomacy, embassies, aid'],['통일부','남북관계, 북한이탈주민','','Ministry of Unification','Inter-Korean relations, defectors'],['재외동포청','해외 동포 지원','','Overseas Koreans Agency','Support for overseas Koreans']]
+};
+const ICON={
+ welfare:'<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>',
+ admin:'<path d="M3 21h18M5.5 21v-9M10 21v-9M14 21v-9M18.5 21v-9M3 10l9-6 9 6z"/>',
+ edu:'<path d="M3 5.5c2.5-1 6-1 9 1 3-2 6.5-2 9-1V19c-2.5-1-6-1-9 1-3-2-6.5-2-9-1z"/><path d="M12 6.5V20"/>',
+ defense:'<path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/>',
+ industry:'<path d="M3 20V10l6 4v-4l6 4V5h4v15z"/><path d="M2 20h20"/>',
+ rnd:'<path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.7 3h10.6a2 2 0 0 0 1.7-3l-5-9V3"/><path d="M7.5 15h9"/>',
+ agri:'<path d="M12 21V9"/><path d="M12 13c-2.5 0-4-1.5-4-4 2.5 0 4 1.5 4 4zM12 13c2.5 0 4-1.5 4-4-2.5 0-4 1.5-4 4zM12 18c-2.5 0-4-1.5-4-4 2.5 0 4 1.5 4 4zM12 18c2.5 0 4-1.5 4-4-2.5 0-4 1.5-4 4zM12 8c-1.3-1.1-1.3-3.4 0-5 1.3 1.6 1.3 3.9 0 5z"/>',
+ safety:'<path d="M12 4v16M8 20h8M4 7h16"/><path d="M4 7l-2.5 6h5zM20 7l-2.5 6h5z"/>',
+ soc:'<rect x="6" y="3" width="12" height="14" rx="3"/><path d="M6 10h12M9 21l-1.5-4M15 21l1.5-4"/><path d="M9 13.5h.01M15 13.5h.01"/>',
+ env:'<path d="M5 20c-.5-8 4.5-14 15-15 0 10-5.5 15-14 15"/><path d="M5 20l8-8"/>',
+ culture:'<path d="M9 18V5l11-2v13"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/>',
+ diplomacy:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.5 3.8 5.5 3.8 9s-1.3 6.5-3.8 9c-2.5-2.5-3.8-5.5-3.8-9S9.5 5.5 12 3z"/>',
+ total:'<rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 10h18M16 15h2"/>','per-person':'<circle cx="12" cy="8" r="4"/><path d="M4 21c1-4.5 4.5-7 8-7s7 2.5 8 7"/>','per-second':'<circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/>',debt:'<path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/>'
+};
+const icon=k=>`<svg viewBox="0 0 24 24" aria-hidden="true">${ICON[k]}</svg>`;
+// 국가채무 세부: 국회예산정책처 「2027년도 예산안 재정총량 분석」 (조원)
+const DEBT={
+ 2027:{basis:['2027년 정부안 1,519조 8천억원 기준','Based on the 2027 proposal (₩1,519.8T)'],gdp:3144.2,intr:40.0,intrBasis:['2027년 정부안','2027 proposal'],deficit:1117.1,fin:402.7,
+  parts:[['🧾','국고채','나라 살림 적자를 메우려고 발행한 채권','Treasury bonds','Issued to cover budget deficits',1366.0],['🏠','국민주택채권','부동산 등기 때 의무로 사는 채권, 주택도시기금 재원','National housing bonds','Bought when registering property; funds housing',69.8],['💱','외평채','환율 안정에 쓸 외화를 마련한 채권','FX stabilization bonds','Raise reserves to steady the won',45.3],['🏘️','지방정부 빚','지자체가 진 빚','Local government debt','',37.1],['📎','차입금 등','','Loans etc.','',1.6]]},
+ 2026:{basis:['2026년 추경 1,412조 8천억원 기준','Based on the 2026 supplementary budget (₩1,412.8T)'],gdp:2741.6,intr:33.7,intrBasis:['2026년 추경','2026 supplementary'],deficit:1025.2,fin:387.6,
+  parts:[['🧾','국고채','나라 살림 적자를 메우려고 발행한 채권','Treasury bonds','Issued to cover budget deficits',1269.6],['🏠','국민주택채권','부동산 등기 때 의무로 사는 채권, 주택도시기금 재원','National housing bonds','Bought when registering property; funds housing',69.8],['💱','외평채','환율 안정에 쓸 외화를 마련한 채권','FX stabilization bonds','Raise reserves to steady the won',35.3],['🏘️','지방정부 빚','지자체가 진 빚','Local government debt','',36.7],['📎','차입금 등','','Loans etc.','',1.4]]}
+};
+const NABO='https://www.nabo.go.kr/board/file/down.do?fid=33319629';
+
+// ---------- other countries (기준환율 2026년 12월 4일) ----------
+const FX={USD:1321.00,JPY:8.209,SGD:1020.51};
+const CT={
+ us:{flag:'🇺🇸',name:['미국','United States'],cur:'USD',pop:344e6,total:7396e9,
+  title:['미국 연방정부, 1년에 7조 4천억 달러를 썼어요','The US federal government spent $7.4 trillion in a year'],
+  stamp:['2026 회계연도(2025년 10월~2026년 9월) 실제 지출','Actual outlays, FY2026 (Oct 2025 to Sep 2026)'],
+  kpis:()=>[['💰',L('연방정부 지출','Federal spending'),M(7396e9,'USD'),'≈ '+Ma(7396e9*FX.USD)],['👤',L('국민 1인당','Per person'),M(7396e9*FX.USD/344e6),'÷ '+popT(344e6)],['📉',L('재정 적자','Deficit'),M(1992e9,'USD'),L('GDP의 6.2%','6.2% of GDP')],['🧾',L('나라빚 (민간이 가진 국채)','Debt held by the public'),M(32.2e12,'USD'),L('GDP의 100%','100% of GDP')]],
+  cats:[['👵','사회보장연금','은퇴자·장애인 연금','Social Security','Retirement and disability benefits',1654e9],['💸','국채 이자','나랏빚 이자','Net interest','Interest on federal debt',1142e9],['🏥','메디케어','65세 이상 건강보험','Medicare','Health insurance for people 65+',1069e9],['🪖','국방','국방부 군사비','Defense (military)','Department of Defense',917e9],['🩺','메디케이드','저소득층 의료 지원','Medicaid','Health coverage for low-income people',723e9],['🎖️','보훈','참전용사 지원','Veterans Affairs','Benefits and care for veterans',416e9],['🍞','식품 지원','저소득층 식비 지원 (SNAP 등)','Food & nutrition','SNAP and other food aid',137e9],['🎓','교육','연방 교육부','Education','Department of Education',75e9],['🏠','주택·도시','주택도시개발부','Housing (HUD)','Housing and Urban Development',68e9],['📦','그 밖의 지출','나머지 모든 기관','Everything else','All other agencies',1195e9]],
+  notes:[['🏛️','연방정부 돈만이에요. 학교, 경찰 같은 지출은 대부분 주정부와 지방정부가 따로 써요.','Federal money only. Most school and police spending comes from states and cities.'],['💸','국채 이자(1조 1,420억 달러)가 국방비보다 커요.','Interest on the debt ($1.14T) is now bigger than defense.'],['👵','사회보장연금, 메디케어, 메디케이드 세 가지가 전체의 47%예요.','Social Security, Medicare and Medicaid make up 47% of the total.']],
+  src:[['CBO 2026 회계연도 결산 요약','CBO FY2026 summary','https://www.cbo.gov/publication/61986'],['CBO 월간 예산 리뷰 (항목별 표)','CBO Monthly Budget Review tables','https://www.cbo.gov/system/files/2026-11/61986-MBR.pdf'],['국민이 가진 국채 3.22조 달러','Debt held by the public $32.2T','https://taxfoundation.org/blog/cbo-baseline-deficits-tariff-revenue/']]},
+ jp:{flag:'🇯🇵',name:['일본','Japan'],cur:'JPY',pop:123.05e6,total:122.3092e12,
+  title:['일본 예산 122조엔, 32%가 사회보장','Japan’s budget: ¥122 trillion, 32% for social security'],
+  stamp:['2026년도(2026년 4월~2027년 3월) 일반회계 예산','FY2026 general account budget (Apr 2026 to Mar 2027)'],
+  kpis:()=>[['💰',L('일반회계 예산','General account'),M(122.3092e12,'JPY'),'≈ '+Ma(122.3092e12*FX.JPY)],['👤',L('국민 1인당','Per person'),M(122.3092e12*FX.JPY/123.05e6),'÷ '+popT(123.05e6)],['🏦',L('빚으로 채운 돈','Funded by new bonds'),M(29.584e12,'JPY'),L('세입의 24%','24% of revenue')],['🧾',L('국가·지방 장기채무','Long-term govt debt'),M(1344e12,'JPY'),L('GDP의 약 2배','About 2× GDP')]],
+  cats:[['🤲','사회보장','연금·의료·돌봄·육아 국가 부담분','Social security','Pensions, health, care, childcare',39.0559e12],['🏘️','지방교부세 등','지자체에 나눠 주는 돈','Grants to local gov.','Transfers to local governments',20.8778e12],['💳','국채 원금 상환','나랏빚 원금 갚는 돈','Debt redemption','Repaying bond principal',18.2086e12],['💸','국채 이자','나랏빚 이자','Interest','Interest on government bonds',13.0672e12],['🪖','방위','자위대, 방위력 강화','Defense','Self-Defense Forces',8.9843e12],['🛣️','공공사업','도로, 치수, 재해 대비','Public works','Roads, flood control, disaster resilience',6.1078e12],['🎓','교육·과학','학교, 연구 지원','Education & science','Schools and research',6.0406e12],['📦','그 밖의 지출','ODA, 식량, 에너지 등','Everything else','ODA, food, energy and more',9.967e12]],
+  notes:[['📒','일반회계만이에요. 연금처럼 특별회계로 나가는 돈은 빠져 있어서 실제 정부 지출은 이보다 커요.','General account only. Pensions and other special accounts are excluded, so total spending is larger.'],['💳','국채 원금과 이자로 4분의 1(25.6%)을 써요.','A quarter (25.6%) goes to repaying debt and interest.'],['🏦','세입의 약 4분의 1을 새 국채로 채워요.','About a quarter of revenue comes from new bonds.']],
+  src:[['일본 재무성 2026년도 예산 자료','MOF Japan FY2026 budget','https://www.mof.go.jp/policy/budget/fiscal_condition/related_data/202604_00.pdf'],['일본 재무성 채무관리 리포트 2026','MOF Debt Management Report 2026','https://www.mof.go.jp/jgbs/publication/debt_management_report/2026/saimu2026-2-2.pdf'],['2025년 인구조사 1억 2,305만명','2025 census: 123.05 million','https://www.stat.go.jp/english/info/news/20260625.html']]},
+ sg:{flag:'🇸🇬',name:['싱가포르','Singapore'],cur:'SGD',pop:6.21e6,total:154.69e9,
+  title:['싱가포르 예산 1,547억 싱가포르달러, 국방부가 가장 커요','Singapore’s budget: S$154.7 billion, defence is the biggest ministry'],
+  stamp:['2026 회계연도(2026년 4월~2027년 3월) 예산','FY2026 budget (Apr 2026 to Mar 2027)'],
+  kpis:()=>[['💰',L('예산 규모','Budget size'),M(154.69e9,'SGD'),'≈ '+Ma(154.69e9*FX.SGD)],['👤',L('국민 1인당','Per person'),M(154.69e9*FX.SGD/6.21e6),'÷ '+popT(6.21e6)],['🪖',L('가장 큰 부처','Biggest ministry'),L('국방부','Defence'),M(24.93e9,'SGD')],['🧾',L('정부 부채','Government debt'),L('GDP의 약 170%','~170% of GDP'),L('대부분 투자용이에요','Mostly invested, not spent')]],
+  cats:[['🪖','국방부 (MINDEF)','','Defence (MINDEF)','',24.93e9],['🏥','보건부 (MOH)','','Health (MOH)','',22.50e9],['🏛️','그 밖의 부처','','Other ministries','',18.34e9],['🏦','특별 이전 등','기금 적립, 일회성 지원금 등','Special transfers','Fund top-ups and one-off support',17.37e9],['🎓','교육부 (MOE)','','Education (MOE)','',16.45e9],['🚆','교통부 (MOT)','','Transport (MOT)','',16.15e9],['👮','내무부 (MHA)','','Home Affairs (MHA)','',11.69e9],['🏭','통상산업부 (MTI)','','Trade & Industry (MTI)','',11.10e9],['🏘️','국가개발부 (MND)','','National Development (MND)','',10.09e9],['👪','사회가족개발부 (MSF)','','Social & Family Development (MSF)','',6.07e9]],
+  notes:[['🧾','나라빚이 GDP의 약 170%로 높아 보이지만, 대부분 지출이 아니라 투자에 쓰고 법으로 써 버릴 수 없게 막혀 있어요.','Debt looks high (~170% of GDP), but almost all of it is invested by law and cannot be spent.'],['💰','부처 지출 1,373억 2천만 싱가포르달러에 기금 적립 같은 특별 이전 등을 더한 금액이에요.','Ministry spending (S$137.32B) plus special transfers such as fund top-ups.'],['📊','예산이 GDP의 18.4%로, 네 나라 중 작은 편이에요.','The budget is 18.4% of GDP, small among the four.']],
+  src:[['싱가포르 재무부 2026 세입·세출 분석','MOF Singapore FY2026 analysis','https://isomer-user-content.by.gov.sg/137/1f5609f8-a729-4fdb-aa82-0ad22b6a3c32/fy2026_analysis_of_revenue_and_expenditure_2026.pdf'],['AMRO 싱가포르 정부 부채 분석','AMRO on Singapore’s public debt','https://www.amro-asia.org/?p=46814'],['인구 621만명 (2026년 6월)','Population 6.21 million (June 2026)','https://www.singstat.gov.sg/publication-resources/population-trends-2026']]}
+};
+// 비교용 지표: [한국, 미국, 일본, 싱가포르]
+const CMPS={gdpPct:[26.2,22.9,18.1,18.4],debtPct:[48.0,100,220,170],wel:[35.2,46.6,31.9,18.5],def:[8.8,12.4,7.3,16.1],intr:[4.9,15.4,10.7,0]};
+const CKEY=['kr','us','jp','sg'];
+const cname=k=>k==='kr'?L('한국','Korea'):CT[k].name[E()?1:0];
+const cflag=k=>k==='kr'?'🇰🇷':CT[k].flag;
+
+const sv=(i,y)=>y===2027?(SEC[i][3]??SEC[i][2]):y===2026?SEC[i][1]:SECY[KEYS[i]][y-2017];
+const pvY=(i,y)=>(y===2017||y===2026)?null:sv(i,y-1);
+const pick=(a,i)=>E()?a[i+1]??a[i]:a[i];
+
+// ---------- static text ----------
+function applyStatic(){
+ document.documentElement.lang=E()?'en':'ko';
+ document.title=L('나라살림 한눈에 | 대한민국 예산을 그래프로','Budgets at a Glance | Korea’s budget in charts');
+ $('brand').textContent=L('나라살림 한눈에','Budgets at a Glance');
+ document.querySelectorAll('#langSeg button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.l===lang)));
+ $('ctabs').innerHTML=[['kr','🇰🇷',L('한국','Korea')],['us','🇺🇸',L('미국','US')],['jp','🇯🇵',L('일본','Japan')],['sg','🇸🇬',L('싱가포르','Singapore')],['cmp','⚖️',L('비교','Compare')]].map(([k,f,n])=>`<button type="button" data-c="${k}" aria-pressed="${k===country}"><span aria-hidden="true">${f}</span>${n}</button>`).join('');
+ $('q').placeholder=L('국토부, 장학금처럼 찾아보세요','Try “police” or “scholarship”');
+ $('q').setAttribute('aria-label',L('분야, 기관, 사업 이름으로 찾기','Search sectors, agencies, programs'));
+ $('qx').textContent=L('지우기','Clear');
+ $('qEmpty').textContent=L('찾는 이름이 없어요. 다른 말로 찾아보세요.','No match. Try another word.');
+ $('calcTitle').textContent=L('🧮 내 세금은 어디로 갈까','🧮 Where do my taxes go?');
+ $('calcLabel').textContent=L('1년에 낸 세금','Tax I paid this year');
+ $('calcUnit').textContent=L('원','₩');
+ $('presets').innerHTML=[1e6,3e6,1e7,3e7].map(v=>`<button type="button" data-v="${v}">${E()?'₩'+nf(v/1e6)+'M':kor(v)+'원'}</button>`).join('');
+ $('calcNote').textContent=L('분야 비중대로 나눈 어림셈이에요.','A rough split by each sector’s share.');
+ $('asmTitle').textContent=L('🏛️ 국회가 고친 예산','🏛️ How the National Assembly changed it');
+ $('asmLead').textContent=L('정부안 820조 9천억원이 825조원으로 확정됐어요','The ₩820.9T proposal was finalized at ₩825.0T');
+ $('asmFacts').innerHTML=`<div><b class="dn">−${M(6.2e12,'KRW',false)}</b><span>${L('깎은 돈','Cut')}</span></div><div><b class="up">+${M(10.3e12,'KRW',false)}</b><span>${L('더한 돈','Added')}</span></div>`;
+ $('asmLegend').innerHTML=`<span style="--c:var(--red)">${L('늘어난 분야','Increased')}</span><span style="--c:var(--blue)">${L('줄어든 분야','Decreased')}</span>`;
+ $('asmNote').textContent=L('외교·통일은 확정치 확인 전이라 뺐어요.','Diplomacy & unification left out (final figure not yet confirmed).');
+ $('gapsSum').textContent=L('📖 숫자 읽는 법과 출처','📖 How to read the numbers & sources');
+ $('gapsBody').innerHTML=[[L('본예산 기준','Main budget'),L('연초에 확정된 예산이에요. 추경과 실제 쓴 돈(결산)은 따로 나와요.','The budget passed before the year starts. Supplementary budgets and actual spending come later.')],[L('겹치는 금액','Overlaps'),L('R&D가 다른 분야와 일부 겹쳐서 12개 분야를 더하면 총지출보다 조금 커요.','R&D overlaps other sectors, so the 12 sectors add up to a bit more than the total.')],[L('연도별 기준','Basis by year'),L('2026~2027년은 군인연금을 국방에 넣은 새 기준이고, 2017~2025년은 그해 기준이에요. 나라빚은 2025년까지 실제(결산), 그 뒤는 예상이에요.','2026 and 2027 use the new basis with military pensions in defense; 2017 to 2025 use each year’s own basis. Debt is actual through 2025 and estimated after.')],[L('아직 없는 것','Not here yet'),L('사업별 세부 예산, 지자체·교육청 예산, 국정원처럼 공개되지 않는 예산이에요.','Program-level detail, local and education-office budgets, and classified budgets such as the spy agency’s.')]].map(([a,b])=>`<div><b>${a}</b><p>${b}</p></div>`).join('');
+ $('srcs').innerHTML=[[L('2027 확정 예산과 분야별 금액','2027 final budget by sector'),[['보도','https://m.news.nate.com/view/20261202n39080'],['분야별 보도','https://www.1gan.co.kr/news/articleView.html?idxno=428847']]],[L('2027 정부안과 2026 본예산 분야별 금액','2027 proposal and 2026 budget by sector'),[['표','https://www.fnnews.com/news/202609011144383224'],['정책브리핑','https://www.korea.kr/briefing/policyBriefingView.do?newsId=148970973']]],[L('연도별 총지출','Total spending by year'),[['2017, 2023','https://sgsg.hankyung.com/article/2023010658781'],['2018~2022','https://www.newsis.com/view/NISX20220820_0001984787'],['2024','https://m.korea.kr/multi/visualNewsView.do?newsId=148933404'],['2025','https://www.newsis.com/view/NISX20241210_0002990918'],['2026','https://www.nocutnews.co.kr/news/6437282']]],[L('2017~2025 분야별 금액','Sectors 2017 to 2025'),[['NABO Focus 29','https://www.nabo.go.kr/board/file/down.do?fid=33316469'],[L('2024 대한민국 재정','Public Finance 2024'),'https://www.shinkim.com/newsletter/2024/GA/2024_vol238/links/2024_vol238_207.pdf'],['2025','https://files-scs.pstatic.net/2025/11/15/4YiRwAzHO0/2026%EB%85%84%EB%8F%84%20%EC%98%88%EC%82%B0%EC%95%88%20%EA%B2%80%ED%86%A0%EB%B3%B4%EA%B3%A0(%EC%9A%94%EC%95%BD).pdf']]],[L('국가채무','National debt'),[['2027','https://www.newswhoplus.com/news/articleView.html?idxno=76110'],['2026','https://eiec.kdi.re.kr/policy/domesticView.do?ac=0000203663'],[L('2017~2024 e-나라지표','2017 to 2024 e-Nara index'),'https://www.index.go.kr/unity/potal/eNara/sub/showStblGams3.do?stts_cd=F015401'],[L('2025 결산','2025 settlement'),'https://www.newsis.com/view/NISX20260406_0003578503']]],[L('인구와 원자료','Population & raw data'),[[L('주민등록 인구','Resident population'),'https://jumin.mois.go.kr/etcStatUpDown.do'],[L('열린재정','Open Fiscal Data'),'https://www.openfiscaldata.go.kr'],[L('국회예산정책처','NABO'),'https://www.nabo.go.kr']]]].map(([t,ls])=>`<li>${t} (${ls.map(([a,u])=>`<a href="${u}">${a}</a>`).join(', ')})</li>`).join('');
+ $('shBack').textContent=L('‹ 전체 예산으로','‹ Back to overview');
+ $('foot').innerHTML=esc(L('공개 자료로 만든 비공식 페이지예요. 2026년 12월 5일 기준. 환율은 2026년 12월 4일 기준 (1달러 1,321원, 100엔 820.9원, 1싱가포르달러 1,020.5원).','Unofficial page built from public data, as of Dec 5, 2026. Exchange rates as of Dec 4, 2026 ($1 = ₩1,321, ¥100 = ₩820.9, S$1 = ₩1,020.5).'))+` <a href="https://github.com/jayjunhyoung-crypto/nara-budget/issues">${L('틀린 숫자 제보하기','Report a wrong number')}</a>`;
+}
+
+// ---------- hero ----------
+function renderHero(){
+ $('years').hidden=country!=='kr';$('trendFig').hidden=country!=='kr';
+ if(country==='kr'){
+  const y=YR(year),d=y.total-y.prev,perSec=y.total*1e12/secsY(year),P=popY(year);
+  $('years').innerHTML=YRS.map(v=>`<button type="button" data-year="${v}" aria-pressed="${v===year}">${v}</button>`).join('');
+  {const yb=$('years'),b=yb.querySelector('[aria-pressed=true]');if(b)yb.scrollLeft=Math.max(0,b.offsetLeft-yb.clientWidth/2+b.offsetWidth/2)}
+  $('heroTitle').textContent=year===2027?L('2027년 나라살림 825조원, 10년 만에 두 배','Korea’s 2027 budget: ₩825 trillion, double 10 years ago'):L(`${year}년 나라살림 ${kj(y.total)}`,`Korea’s ${year} budget: ${kj(y.total)}`);
+  const k=[['total','💰',L('정부 총지출','Total spending'),kj(y.total),L('작년보다 ▲ ','Up ')+kj(d,false)],['per-person','👤',L('국민 1인당 나라 예산','Budget per person'),M(y.total*1e12/P),`${kj(y.total)} ÷ ${popT(P)}`],['per-second','⏱️',L('정부가 1초에 쓰는 돈','Spent per second'),M(perSec),`${kj(y.total)} ÷ <span style="white-space:nowrap">${L(`1년(${kor(secsY(year))}초)`,`1 year (${(secsY(year)/1e6).toFixed(1)}M sec)`)}</span>`],['debt','🧾',L('국가채무','National debt'),kj(y.debt),L(`GDP의 ${y.debtGdp.toFixed(1)}%`,`${y.debtGdp.toFixed(1)}% of GDP`)]];
+  $('kpis').innerHTML=k.map(([h,e,a,b,c])=>`<a class="kpi" href="#${h}"><span class="lab"><span class="em" aria-hidden="true">${e}</span>${a}</span><b>${b}</b><span>${c}</span></a>`).join('');
+  $('heroSrc').textContent=L(`본예산 기준, ${year-1}년 12월 국회 확정. 연도나 그래프를 누르면 그해 예산으로 바뀌어요`,`Main budget passed in Dec ${year-1}. Tap a year or the chart to switch years`);
+ }else if(country==='cmp'){
+  $('heroTitle').textContent=L('4개 나라 예산 한눈에 비교','Four countries’ budgets side by side');
+  const tot=k=>k==='kr'?825e12:CT[k].total*FX[CT[k].cur];
+  $('kpis').innerHTML=CKEY.map(k=>`<button type="button" class="kpi" data-go="${k}"><span class="lab"><span class="em" aria-hidden="true">${cflag(k)}</span>${cname(k)}</span><b>${Ma(tot(k))}</b><span>${L('1년 정부 지출 (원화)','Yearly spending in won')}</span></button>`).join('');
+  $('heroSrc').textContent=L('나라마다 회계연도와 예산 범위가 달라요. 아래에서 기준을 확인하세요','Fiscal years and budget scopes differ. See the notes below');
+ }else{
+  const c=CT[country];
+  $('heroTitle').textContent=pick(c.title,0);
+  $('kpis').innerHTML=c.kpis().map(([e,a,b,s])=>`<div class="kpi"><span class="lab"><span class="em" aria-hidden="true">${e}</span>${a}</span><b>${b}</b><span>${s}</span></div>`).join('');
+  $('heroSrc').textContent=pick(c.stamp,0);
+ }
+}
+
+// ---------- trend chart ----------
+const svg=$('trendSvg'),fig=$('trendFig'),tip=$('trendTip');
+let geo=null;
+function drawTrend(){
+ if(country!=='kr')return;
+ const W=svg.clientWidth,H=svg.clientHeight;if(!W||!H)return;
+ const narrow=W<520,m={l:narrow?34:44,r:narrow?20:28,t:34,b:26};
+ const max=900,x=i=>m.l+i*(W-m.l-m.r)/(TREND.length-1),y=v=>m.t+(H-m.t-m.b)*(1-v/max);
+ const pts=TREND.map((d,i)=>[x(i),y(d[1])]);
+ let g=`<text x="${m.l-8}" y="${m.t-18}" text-anchor="start">${L('단위 조원','₩ trillion')}</text>`;
+ for(const v of [0,200,400,600,800]){g+=`<line x1="${m.l}" x2="${W-m.r}" y1="${y(v)}" y2="${y(v)}" stroke="rgba(255,255,255,${v?0.14:0.4})" stroke-width="1"/><text x="${m.l-8}" y="${y(v)+4}" text-anchor="end">${v}</text>`}
+ TREND.forEach((d,i)=>{if(!narrow||i%2===0)g+=`<text x="${x(i)}" y="${H-6}" text-anchor="middle">${narrow?"'"+String(d[0]).slice(2):d[0]}</text>`});
+ const line=pts.map((p,i)=>(i?'L':'M')+p[0].toFixed(1)+','+p[1].toFixed(1)).join('');
+ g+=`<path d="${line}L${pts.at(-1)[0]},${y(0)}L${pts[0][0]},${y(0)}Z" fill="rgba(255,255,255,.16)"/><path d="${line}" fill="none" stroke="#fff" stroke-width="2.5" stroke-linejoin="round"/>`;
+ const si=TREND.findIndex(d=>d[0]===year),sp=pts[si];
+ const early=si<=2;
+ g+=`<circle cx="${sp[0]}" cy="${sp[1]}" r="7" style="fill:#ee4b54;stroke:var(--hero);stroke-width:2px"/><text class="sum" x="${early?sp[0]+8:sp[0]-4}" y="${sp[1]-14}" text-anchor="${early?'start':'end'}">${kj(TREND[si][1],false)}</text>`;
+ const p0=pts[0];if(si>1)g+=`<text class="sum" x="${p0[0]+6}" y="${p0[1]+24}" text-anchor="start" style="font-size:14px">${kj(TREND[0][1],false)}</text>`;
+ g+=`<line id="xh" x1="0" x2="0" y1="${m.t}" y2="${y(0)}" stroke="#fff" stroke-width="1" opacity="0"/><circle id="xd" r="5" fill="#fff" opacity="0"/>`;
+ svg.innerHTML=g;geo={pts};
+}
+function hover(e){
+ if(!geo)return;const r=svg.getBoundingClientRect(),px=e.clientX-r.left;
+ let i=0,best=1e9;geo.pts.forEach((p,j)=>{const dd=Math.abs(p[0]-px);if(dd<best){best=dd;i=j}});
+ const [cx,cy]=geo.pts[i],d=TREND[i],pr=i?TREND[i-1][1]:null,xh=$('xh'),xd=$('xd');
+ xh.setAttribute('x1',cx);xh.setAttribute('x2',cx);xh.setAttribute('opacity','.5');xd.setAttribute('cx',cx);xd.setAttribute('cy',cy);xd.setAttribute('opacity','1');
+ tip.innerHTML=`${d[0]}${L('년','')} <b>${kj(d[1])}</b>`+(pr?`<br><span style="color:#5b6475">${L('전년 대비','vs prior year')} +${((d[1]/pr-1)*100).toFixed(1)}%</span>`:'');
+ const tw=tip.offsetWidth;tip.style.left=Math.max(0,Math.min(r.width-tw,cx-tw/2))+'px';tip.style.top=Math.max(0,cy-74)+'px';tip.style.opacity=1;
+}
+function leave(){tip.style.opacity=0;const xh=$('xh'),xd=$('xd');if(xh){xh.setAttribute('opacity','0');xd.setAttribute('opacity','0')}}
+fig.addEventListener('pointermove',hover);fig.addEventListener('click',e=>{if(!geo)return;const r=svg.getBoundingClientRect(),px=e.clientX-r.left;let i=0,best=1e9;geo.pts.forEach((p,j)=>{const dd=Math.abs(p[0]-px);if(dd<best){best=dd;i=j}});if(TREND[i][0]!==year)setYear(TREND[i][0])});fig.addEventListener('pointerdown',hover);fig.addEventListener('pointerleave',leave);
+const trendRO=new ResizeObserver(drawTrend);trendRO.observe(svg);
+
+// ---------- Korea list, calculator, assembly ----------
+const orgLine=k=>{const o=ORG[k].filter(x=>x[0]!=='여러 부처');if(E())return o.slice(0,2).map(x=>x[3].replace(/^Ministry of /,'')).join(', ')+(o.length>2?'…':'');const sh=o.slice(0,3).map(x=>x[2]||x[0]);return sh.join(', ')+(ORG[k].length>3||o.length<ORG[k].length?' 등':'')};
+const norm=t=>String(t).replace(/\s+/g,'').toLowerCase();
+const HAY={};
+function buildHay(){KEYS.forEach((k,i)=>{const d=DET[k];HAY[k]=norm([...SEC[i].filter(v=>typeof v==='string'),...ORG[k].flat(),...d.parts.flat().filter(v=>typeof v==='string'),...d.progs.flat().filter(v=>typeof v==='string')].join('|'))})}
+function renderRows(){
+ const y=YR(year),list=SEC.map((s,i)=>({s,i,k:KEYS[i],v:sv(i,year)})).sort((a,b)=>b.v-a.v),mx=list[0].v;
+ $('whereTitle').textContent=L(`📍 ${year}년 예산, 어디에 쓰이나`,`📍 Where the ${year} budget goes`);
+ $('whereLead').textContent=L('분야를 누르면 자세히 볼 수 있어요','Tap a sector to see the details');
+ $('rows').innerHTML=list.map(({s,i,k,v})=>{
+  const pv=pvY(i,year),ch=pv==null?null:Math.round((v-pv)*10)/10,est=year===2027&&s[3]==null;
+  const sub=ch==null?L(`전체의 ${(v/y.total*100).toFixed(1)}%`,`${(v/y.total*100).toFixed(1)}% of total`):`<span class="${ch>0?'up':ch<0?'dn':''}">${ch>0?'▲':ch<0?'▼':''} ${kj(Math.abs(ch),false)}</span>`;
+  return `<a class="row" href="#${k}" data-k="${k}"><span class="nm"><span class="em big" aria-hidden="true">${SEMO[k]}</span><span>${esc(sn(i))}${est?` <span class="mut small">${L('정부안','proposal')}</span>`:''}<small class="ol">${esc(orgLine(k))}</small></span></span><span class="track"><span class="bar" style="width:${(v/mx*100).toFixed(2)}%"></span></span><span class="val"><b>${kj(v)}</b><small class="mut">${sub}</small></span><span class="chev" aria-hidden="true">›</span></a>`;
+ }).join('');
+ $('rowsNote').textContent=year===2017?L('2017년은 전체 대비 비중이에요','Shares of the total for 2017'):year===2026?L('2026년은 분류 기준이 바뀌어 전체 대비 비중으로 보여 줘요','2026 shows shares because the categories were revised'):L('▲▼ 작년 대비','▲▼ vs last year');
+}
+function applyFind(){const q=norm($('q').value);$('qx').hidden=!q;let n=0;document.querySelectorAll('#rows .row').forEach(r=>{const hit=!q||HAY[r.dataset.k].includes(q);r.hidden=!hit;if(hit)n++});$('qEmpty').hidden=n>0}
+$('q').addEventListener('input',applyFind);
+$('qx').addEventListener('click',()=>{$('q').value='';applyFind();$('q').focus()});
+function parseTax(){return Math.min(1e12,Number(String($('taxIn').value).replace(/[^0-9]/g,''))||0)}
+function renderCalc(){
+ const t=parseTax(),list=SEC.map((s,i)=>({i,k:KEYS[i],v:sv(i,year)})),sum=list.reduce((a,b)=>a+b.v,0);
+ list.sort((a,b)=>b.v-a.v);
+ if(!t){$('calcBig').textContent=L('금액을 넣어 주세요','Enter an amount');$('split').innerHTML='';return}
+ const f=list[0],fn=esc(sn(f.i)),fv=esc(wonCalc(t*f.v/sum));
+ $('calcBig').innerHTML=E()?`Of ₩${esc(nf(t))},<br><span style="color:var(--blue)">${fv}</span> goes to ${fn}`:`${esc(nf(t))}원 중<br>${fn}에 <span style="color:var(--blue)">${fv}</span>`;
+ $('split').innerHTML=list.map(o=>`<div><a href="#${o.k}"><span class="em sm" aria-hidden="true">${SEMO[o.k]}</span>${esc(sn(o.i))}</a><i style="width:${(o.v/f.v*100).toFixed(1)}%"></i><em>${esc(wonCalc(t*o.v/sum))}</em></div>`).join('');
+}
+$('taxIn').addEventListener('input',e=>{const n=parseTax();e.target.value=n?nf(n):'';renderCalc()});
+$('presets').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$('taxIn').value=nf(Number(b.dataset.v));renderCalc()});
+function renderDiverge(){
+ const list=SEC.map((s,i)=>({i,s})).filter(o=>o.s[3]!=null).map(o=>({i:o.i,d:Math.round((o.s[3]-o.s[2])*10)/10})).sort((a,b)=>b.d-a.d);
+ const mx=Math.max(...list.map(o=>Math.abs(o.d)));
+ $('diverge').innerHTML=list.map(o=>`<div class="drow"><span><span class="em sm" aria-hidden="true">${SEMO[KEYS[o.i]]}</span>${esc(sn(o.i))}</span><span class="l">${o.d<0?`<i style="width:${(-o.d/mx*100).toFixed(1)}%"></i>`:''}</span><span class="r">${o.d>0?`<i style="width:${(o.d/mx*100).toFixed(1)}%"></i>`:''}</span><b class="${o.d>0?'up':o.d<0?'dn':'mut'}">${o.d===0?L('변동 없음','No change'):S(o.d*1e12)}</b></div>`).join('');
+}
+
+// ---------- other country view ----------
+function renderX(){
+ const c=CT[country],tot=c.total;
+ $('xWhere').textContent=L('📍 어디에 쓰나요','📍 Where the money goes');
+ $('xLead').textContent=L(`큰 순서대로 보여 드려요. 원화는 2026년 12월 4일 환율로 바꾼 값이에요`,'Largest first. Won figures use Dec 4, 2026 exchange rates');
+ const mx=Math.max(...c.cats.map(x=>x[5]));
+ $('xRows').innerHTML=c.cats.map(x=>{const h=E()?x[4]:x[2];return `<div class="crow"><span class="nm"><span class="em" aria-hidden="true">${x[0]}</span><span>${esc(E()?x[3]:x[1])}${h?`<span class="hint">${esc(h)}</span>`:''}</span></span><span class="val"><b>${M(x[5],c.cur)}</b><small class="mut">${(x[5]/tot*100).toFixed(1)}%${L(' · ≈ ',' · ≈ ')}${Ma(x[5]*FX[c.cur],'KRW',false)}</small></span><span class="track"><span class="bar" style="width:${(x[5]/mx*100).toFixed(2)}%"></span></span></div>`}).join('');
+ $('xNotesT').textContent=L('💡 알아 두면 좋은 점','💡 Good to know');
+ $('xNotes').innerHTML=c.notes.map(n=>`<li><span class="em" aria-hidden="true">${n[0]}</span><span>${esc(E()?n[2]:n[1])}</span></li>`).join('');
+ $('xSrcT').textContent=L('📚 출처','📚 Sources');
+ $('xSrc').innerHTML=c.src.map(s=>`<li><a href="${s[2]}">${esc(E()?s[1]:s[0])}</a></li>`).join('')+`<li><a href="https://www.thekorean.today/62730">${L('환율 2026년 12월 4일 기준','Exchange rates, Dec 4, 2026')}</a></li>`;
+}
+
+// ---------- comparison ----------
+function renderCmp(){
+ const tot=k=>k==='kr'?825e12:CT[k].total*FX[CT[k].cur],pop=k=>k==='kr'?POP:CT[k].pop;
+ $('cmpLead').textContent=L('같은 원화 기준으로 바꿔서 나란히 놓았어요. 한국은 2027년 확정 예산이에요','Converted to won and lined up. Korea uses its final 2027 budget');
+ const block=(emo,t,sub,vals,fmt,suffix)=>{const mx=Math.max(...vals.map(v=>Math.abs(v)))||1;return `<div class="cm"><h3><span class="em" aria-hidden="true">${emo}</span>${t}</h3><p>${sub}</p>${CKEY.map((k,i)=>`<div class="cr${k==='kr'?' me':''}"><span>${cflag(k)} ${esc(cname(k))}</span><span class="track"><span class="bar" style="width:${(vals[i]/mx*100).toFixed(2)}%"></span></span><b>${fmt(vals[i],k)}${suffix?`<small>${suffix(k)}</small>`:''}</b></div>`).join('')}</div>`};
+ const pct=v=>v.toFixed(1)+'%';
+ $('cmpGrid').innerHTML=[
+  block('💰',L('1년 정부 지출','Yearly government spending'),L('원화로 바꾼 금액','In Korean won'),CKEY.map(tot),v=>Ma(v)),
+  block('👤',L('국민 1인당','Per person'),L('지출 ÷ 인구','Spending ÷ population'),CKEY.map(k=>tot(k)/pop(k)),v=>M(v),k=>L('인구 ','')+popT(pop(k))),
+  block('📊',L('GDP 대비 지출','Spending as % of GDP'),L('나라 경제 크기에 비해 얼마나 쓰나','How big spending is next to the economy'),CMPS.gdpPct,(v,k)=>(k==='jp'?'≈ ':'')+pct(v)),
+  block('🧾',L('나라빚 (GDP 대비)','Government debt (% of GDP)'),L('빚 범위가 나라마다 달라요','Debt definitions differ by country'),CMPS.debtPct,(v,k)=>(k==='jp'||k==='sg'?'≈ ':'')+Math.round(v)+'%',k=>k==='sg'?L('대부분 투자용','mostly invested'):k==='kr'?L('국가채무','central+local'):k==='us'?L('민간 보유 국채','held by public'):L('일반정부 총부채','gross')),
+  block('🤲',L('복지·연금·의료 비중','Share on welfare, pensions & health'),L('전체 지출 중','Share of total spending'),CMPS.wel,v=>pct(v)),
+  block('🪖',L('국방 비중','Share on defense'),L('전체 지출 중','Share of total spending'),CMPS.def,v=>pct(v)),
+  block('💸',L('나랏빚 이자 비중','Share on debt interest'),L('전체 지출 중','Share of total spending'),CMPS.intr,(v,k)=>k==='sg'?L('없음','none'):pct(v))
+ ].join('');
+ $('cmpCavT').textContent=L('📖 비교할 때 주의할 점과 출처','📖 Caveats & sources');
+ $('cmpCav').innerHTML=[[L('🇰🇷 한국','🇰🇷 Korea'),L('중앙정부 총지출(예산+기금). 복지는 보건·복지·고용 분야, 이자는 2027년 정부안 40조원 기준이에요.','Central government total spending (budget + funds). Welfare = health, welfare & jobs sector; interest uses the ₩40T proposal figure.')],[L('🇺🇸 미국','🇺🇸 US'),L('연방정부 실제 지출만이에요. 주정부와 지방정부 지출은 빠져요. 복지는 사회보장연금, 메디케어, 메디케이드 합계예요.','Federal outlays only; state and local spending excluded. Welfare = Social Security, Medicare and Medicaid.')],[L('🇯🇵 일본','🇯🇵 Japan'),L('일반회계만이라 연금 특별회계 등은 빠져요. GDP는 2026년 1~3월 연율 675조 6천억엔 기준, 빚 비율은 일반정부 총부채 약 220%예요.','General account only; pension special accounts excluded. GDP uses the ¥675.6T annualized Q1 2026 figure; debt is ~220% gross general government.')],[L('🇸🇬 싱가포르','🇸🇬 Singapore'),L('예산 규모(특별 이전 포함) 기준이에요. 복지는 보건부와 사회가족개발부 합계예요. 빚은 대부분 투자에 쓰여서 이자를 예산으로 내지 않아요.','Overall budget incl. special transfers. Welfare = MOH + MSF. Debt is mostly invested, so interest isn’t paid from the budget.')]].map(([a,b])=>`<div><b>${a}</b><p>${b}</p></div>`).join('');
+ $('cmpSrc').innerHTML=[[L('미국 CBO 2026 회계연도 결산','CBO FY2026 summary'),'https://www.cbo.gov/publication/61986'],[L('미국 지출의 GDP 대비 22.9% (CRFB)','US spending 22.9% of GDP (CRFB)'),'https://www.crfb.org/blogs/us-ran-2-trillion-deficit-last-year-we-estimate'],[L('일본 재무성 2026년도 예산','MOF Japan FY2026 budget'),'https://www.mof.go.jp/policy/budget/fiscal_condition/related_data/202604_00.pdf'],[L('일본 명목 GDP 675조 6천억엔','Japan nominal GDP ¥675.6T'),'https://lfb.mof.go.jp/kinki/content/006/00600180.pdf'],[L('일본·싱가포르 부채 비율 (AMRO)','Japan & Singapore debt ratios (AMRO)'),'https://www.amro-asia.org/?p=46814'],[L('싱가포르 2026 예산 분석','Singapore FY2026 budget analysis'),'https://isomer-user-content.by.gov.sg/137/1f5609f8-a729-4fdb-aa82-0ad22b6a3c32/fy2026_analysis_of_revenue_and_expenditure_2026.pdf'],[L('한국 2027 GDP 전망 (국회예산정책처)','Korea 2027 GDP outlook (NABO)'),'https://www.nabo.go.kr/board/file/down.do?fid=33319627'],[L('환율 2026년 12월 4일','Exchange rates, Dec 4, 2026'),'https://www.thekorean.today/62730']].map(([t,u])=>`<li><a href="${u}">${t}</a></li>`).join('');
+}
+
+// ---------- sheets ----------
+const sheet=$('sheet');let savedY=0;
+const order=()=>SEC.map((s,i)=>({k:KEYS[i],v:sv(i,year)})).sort((a,b)=>b.v-a.v).map(o=>o.k);
+function showSheet(){if(sheet.hidden){savedY=window.scrollY;sheet.hidden=false;document.body.style.overflow='hidden'}sheet.scrollTop=0;$('shTitle').focus({preventScroll:true})}
+const shortN=v=>v>=100?nf(Math.round(v)):nf(v,1);
+function ybars(vals,brk){const mx=Math.max(...vals);return `<div class="yb">${YRS.map((y,j)=>{const show=y===year||j===0||j===YRS.length-1;return `<button type="button" class="ybar${y===year?' on':''}${brk&&y===2026?' brk':''}" data-year="${y}" aria-pressed="${y===year}" aria-label="${y}: ${kj(vals[j])}"><span class="v">${show?shortN(vals[j]):''}</span><i style="height:${Math.max(3,Math.round(vals[j]/mx*118))}px"></i><span class="y">'${String(y).slice(2)}</span></button>`}).join('')}</div>`}
+function openSector(k){
+ const i=KEYS.indexOf(k),s=SEC[i],d=DET[k],val=sv(i,year),pv=pvY(i,year),ch=pv==null?null:Math.round((val-pv)*10)/10,T=YR(year).total,detail=year>=2026;
+ const o=order(),oi=o.indexOf(k),prev=o[(oi+o.length-1)%o.length],next=o[(oi+1)%o.length],nm=x=>sn(KEYS.indexOf(x));
+ const brk=k==='welfare'||k==='defense';
+ const ylab=year===2027?(s[3]!=null?L('2027년 확정','2027 final'):L('2027년 정부안','2027 proposal')):L(`${year}년 본예산`,`${year} main budget`);
+ const adf=year===2027&&s[3]!=null?Math.round((s[3]-s[2])*10)/10:null,asm=year!==2027?'':adf==null?L('국회 확정 전','Not yet final'):adf===0?L('국회 변동 없음','No change by Assembly'):L('국회 ','Assembly ')+S(adf*1e12);
+ const chT=ch==null?'':`<span class="${ch>=0?'w-up':'w-dn'}">${L('작년보다 ','')}${ch>=0?'▲':'▼'} ${kj(Math.abs(ch),false)}${E()?' vs last year':''}</span>`;
+ let mid='';
+ if(detail){
+  const parts=d.parts.map(p=>({e:p[0],n:E()?p[5]:p[1],h:E()?p[6]:p[2],a:p[3],b:p[4]})).sort((x,z)=>z.b-x.b);
+  if(d.total){const sa=parts.reduce((t,p)=>t+p.a,0),sb=parts.reduce((t,p)=>t+p.b,0),q=d.other;parts.push({e:q[0],n:E()?q[3]:q[1],h:E()?q[4]:q[2],a:d.total[0]-sa,b:d.total[1]-sb,oth:true})}
+  const real=parts.filter(p=>!p.oth),mx=Math.max(...parts.map(p=>Math.max(p.a,p.b)));
+  const up=real.reduce((m,p)=>p.b-p.a>m.b-m.a?p:m),dn=real.reduce((m,p)=>p.b-p.a<m.b-m.a?p:m);
+  const prow=p=>{const dd=p.b-p.a;return `<div class="prow${p.oth?' oth':''}"><span class="nm"><span class="em" aria-hidden="true">${p.e}</span><span>${esc(p.n)}${p.h?`<span class="hint">${esc(p.h)}</span>`:''}</span></span><span class="track"><span class="bar" style="width:${(p.b/mx*100).toFixed(2)}%"></span>${p.a>0?`<span class="tick" style="left:calc(${(p.a/mx*100).toFixed(2)}% - 1px)"></span>`:''}</span><span class="val"><b>${krw(p.b)}</b><small class="${p.a===0||dd>0?'up':dd<0?'dn':'mut'}">${p.a===0?L('신설','new'):(dd>0?'▲ ':dd<0?'▼ ':'')+krw(Math.abs(dd),false)}</small></span></div>`};
+  const mv=(lab,p,cls)=>`<div><span class="mut">${lab}</span><b><span class="em" aria-hidden="true">${p.e}</span>${esc(p.n)}</b><span class="${cls}">${p.a?krw(p.a,false)+' → ':L('신설 ','new ')}${krw(p.b,false)}</span></div>`;
+  const pt=d.progTitle?pick(d.progTitle,0):L('큰 사업','Biggest programs');
+  const progs=d.progs.length?`<section class="sh-sec"><h3>💼 ${esc(pt)}</h3><div class="progs">${d.progs.map(g=>{const tag=E()?g[5]:g[3];return `<div><span>${esc(E()?g[4]:g[0])}${tag?`<small>${esc(tag)}</small>`:''}</span><em>${krw(g[1])}${g[2]!=null?`<small>${L('작년','last year')} ${krw(g[2])}</small>`:''}</em></div>`}).join('')}</div></section>`:'';
+  mid=`<section class="sh-sec"><h3>📍 ${L('어디에 쓰나요','Where it goes')}</h3><div class="key"><span><i style="width:14px;height:10px;background:var(--blue);border-radius:2px"></i>${L('2027년 정부안','2027 proposal')}</span><span><i style="width:2px;height:14px;background:var(--ink);opacity:.6"></i>2026</span></div>${parts.map(prow).join('')}
+ <div class="movers">${mv(L('📈 가장 많이 늘었어요','📈 Grew the most'),up,'up')}${dn.b<dn.a?mv(L('📉 가장 많이 줄었어요','📉 Shrank the most'),dn,'dn'):''}</div></section>${progs}`;
+ }else{
+  mid=`<section class="sh-sec"><h3>📍 ${L('어디에 쓰나요','Where it goes')}</h3><div class="calcline">${L(`${year}년의 부문·사업 세부 내역은 아직 없어요. 지금은 2026년과 2027년만 들어 있어요.`,`Area and program detail for ${year} isn’t here yet. Only 2026 and 2027 have it.`)}<br><button type="button" class="go" data-year="2027">${L('2027년 세부 보기 ›','See 2027 detail ›')}</button></div></section>`;
+ }
+ const srcs=[[L('국회예산정책처 「2027년도 예산안 분야별 재원 배분 분석」','NABO, 2027 budget analysis by sector'),NABO],[L('국회예산정책처 「12대 분야별 예산 10년 현황」','NABO, 12 sectors over 10 years'),'https://www.nabo.go.kr/board/file/down.do?fid=33316469'],[L('「2024 대한민국 재정」','Public Finance of Korea 2024'),'https://www.shinkim.com/newsletter/2024/GA/2024_vol238/links/2024_vol238_207.pdf'],...(d.src||[])].map(([t,u])=>`<a href="${u}">${esc(t)}</a>`).join(', ');
+ $('shPos').textContent=L(`${year}년 규모 ${oi+1}위`,`#${oi+1} by size in ${year}`);
+ $('shBody').innerHTML=`<header class="sh-hero"><div class="sh-ic" aria-hidden="true">${SEMO[k]}</div><h2 id="shTitle" tabindex="-1">${esc(sn(i))}</h2><div class="sh-big"><span class="n">${kj(val)}</span><small>${ylab}</small></div><div class="sh-meta">${chT}<span>${L(`전체의 ${Math.round(val/T*100)}%`,`${Math.round(val/T*100)}% of total`)}</span><span>${L('1인당 ','Per person ')}${M(val*1e12/popY(year))}</span>${asm?`<span>${asm}</span>`:''}</div><p class="sh-desc">${esc(E()?s[6]:s[4])}</p></header>
+ <section class="sh-sec"><h3>📈 ${L('연도별 흐름','Year by year')}</h3><p class="mut small" style="margin:0">${L('막대를 누르면 그해로 바뀌어요. 단위 조원','Tap a bar to switch year. ₩ trillion')}</p>${ybars(YRS.map(y=>sv(i,y)),brk)}${brk?`<p class="note">${L('2026년부터 군인연금이 보건·복지·고용에서 국방으로 옮겨졌어요. 점선 앞뒤는 기준이 달라요.','From 2026, military pensions moved from welfare to defense. The dashed line marks the change.')}</p>`:''}</section>
+ <section class="sh-sec"><h3>🏢 ${L('누가 쓰나요','Who spends it')}</h3><div class="orgs">${ORG[k].map(x=>`<div><b>${esc(E()?x[3]:x[0])}</b>${x[2]&&!E()?`<em class="ab">${esc(x[2])}</em>`:''}<span>${esc(E()?x[4]:x[1])}</span></div>`).join('')}</div>${detail?'':`<p class="note">${L('지금 기준 부처 이름이에요.','Current agency names.')}</p>`}</section>
+ ${mid}
+ <section class="sh-sec"><details class="more"><summary>📖 ${L('숫자 기준과 출처','Basis & sources')}</summary><p class="note">${detail?L('부문과 사업은 9월 정부안 금액이에요. 국회를 거친 세부 금액은 아직 공개 전이에요.','Areas and programs use the September proposal; final detail is not yet published.')+(d.note?' '+esc(pick(d.note,0)):'')+(d.progNote?' '+esc(pick(d.progNote,0)):''):L('2017~2025년은 그해 본예산을 그해 분류대로 적었어요.','2017 to 2025 use each year’s main budget and categories.')} ${L('실제로 쓴 돈은 해가 끝난 뒤 결산으로 나와요.','Actual spending is reported after the year ends.')}</p><p class="note">${L('출처','Sources')} ${srcs}</p></details>
+ <nav class="pn" aria-label="${L('다른 분야','Other sectors')}"><a href="#${prev}"><span>${L('이전','Previous')}</span>‹ ${esc(nm(prev))}</a><a href="#${next}"><span>${L('다음','Next')}</span>${esc(nm(next))} ›</a></nav></section>`;
+ showSheet();
+}
+const INFO_SRC='<a href="https://www.index.go.kr/unity/potal/eNara/sub/showStblGams3.do?stts_cd=F015401">e-나라지표 국가채무</a>, <a href="https://www.newsis.com/view/NISX20260406_0003578503">2025 결산</a>, <a href="https://www.nabo.go.kr/board/file/down.do?fid=33319627">NABO</a>, <a href="https://www.newswhoplus.com/news/articleView.html?idxno=76110">2027</a>, <a href="https://eiec.kdi.re.kr/policy/materialView.do?num=280457">KDI</a>, <a href="https://jumin.mois.go.kr/etcStatUpDown.do">MOIS</a>';
+function infoHero(k,title,big,sub,say){return `<header class="sh-hero"><div class="sh-ic" aria-hidden="true">${SEMO[k]}</div><h2 id="shTitle" tabindex="-1">${title}</h2><div class="sh-big"><span class="n">${big}</span><small>${sub}</small></div><p class="sh-desc">${say}</p></header>`}
+function openInfo(k){
+ const y=YR(year),T=y.total,tot=kj(T),P=popY(year),SEC_=secsY(year),yl=year===2027?L('2027년 확정','2027 final'):L(`${year}년 본예산`,`${year} main budget`);
+ let h='';
+ if(k==='total'){
+  const d=T-y.prev;
+  h=infoHero(k,L('정부 총지출','Total spending'),tot,yl,L(`정부가 ${year}년 한 해 동안 쓰기로 한 돈 전체예요.`,`Everything the central government plans to spend in ${year}.`))+
+  `<section class="sh-sec"><h3>🧺 ${L('무엇이 들어가나요','What’s included')}</h3><p class="say">${L('세금으로 꾸리는 예산(일반회계, 특별회계)에 국민연금 같은 기금 지출까지 합친 금액이에요. 중앙정부 돈만 들어가고, 지자체와 교육청이 따로 쓰는 돈은 빠져요.','The tax-funded budget (general and special accounts) plus fund spending such as the National Pension. Central government only; money local governments and education offices raise and spend themselves is excluded.')}</p></section>
+  <section class="sh-sec"><h3>📈 ${L('얼마나 늘었나요','How much it grew')}</h3><div class="kv"><div><span>${L('작년보다','vs last year')}</span><b class="up">▲ ${kj(d)} (${(d/y.prev*100).toFixed(1)}%)</b></div>${year===2027?`<div><span>${L('정부가 낸 안','Government proposal')}</span><b>${kj(820.9)}</b></div><div><span>${L('국회 확정','Final')}</span><b>${kj(825)}</b></div>`:''}</div></section>
+  <section class="sh-sec"><h3>📊 ${L('연도별 흐름','Year by year')}</h3><p class="mut small" style="margin:0">${L('막대를 누르면 그해로 바뀌어요. 단위 조원','Tap a bar to switch year. ₩ trillion')}</p>${ybars(YRS.map(totY))}</section>`;
+ }else if(k==='per-person'){
+  const pp=T*1e12/P;
+  h=infoHero(k,L('국민 1인당 나라 예산','Budget per person'),M(pp),yl,L('나라 예산을 국민 수로 똑같이 나눈 값이에요.','The budget divided equally by the population.'))+
+  `<section class="sh-sec"><h3>🧮 ${L('이렇게 계산했어요','How it’s calculated')}</h3><div class="calcline">${tot} ÷ ${L('국민 ','')}${nf(P)}${L('명',' people')} <span class="mut">(${popT(P)})</span><br>= <b>${M(pp)}</b></div><p class="note">${year>=2026?L('국민 수는 2026년 10월 주민등록인구예요.','Population: resident registrations, Oct 2026.'):L(`국민 수는 ${year}년 말 주민등록인구예요.`,`Population: resident registrations, end of ${year}.`)}</p></section>
+  <section class="sh-sec"><h3>🙅 ${L('이런 뜻은 아니에요','What it doesn’t mean')}</h3><p class="say">${L('내가 이만큼 세금을 낸다거나, 이만큼 돌려받는다는 뜻은 아니에요. 나라 살림의 크기를 한 사람 기준으로 바꿔 본 숫자예요.','It’s not what you pay in tax or get back. It just puts the size of the budget in per-person terms.')}</p><div class="kv"><div><span>👨‍👩‍👧‍👦 ${L('4인 가족 기준','Family of four')}</span><b>${M(pp*4)}</b></div></div></section>`;
+ }else if(k==='per-second'){
+  const sec=SEC_,days=sec/86400,ps=T*1e12/sec;
+  h=infoHero(k,L('정부가 1초에 쓰는 돈','Spent per second'),M(ps),yl,L('중앙정부가 1년 예산을 1년 내내 똑같은 속도로 쓴다고 치면 1초에 이만큼이에요.','If the central government spent its budget evenly all year, this much would go out every second.'))+
+  `<section class="sh-sec"><h3>🧮 ${L('이렇게 계산했어요','How it’s calculated')}</h3><div class="calcline"><span class="mut">① ${L('1년을 초로 바꾸면','A year in seconds')}</span><br>${days}${L('일',' days')}${days===366?L(' (윤년)',' (leap year)'):''} × 24${L('시간',' hours')} × 60${L('분',' min')} × 60${L('초',' sec')}<br>= <b>${nf(sec)}${L('초',' seconds')}</b> <span class="mut">(${L(`약 ${kor(sec)}초`,`about ${(sec/1e6).toFixed(1)} million`)})</span></div><div class="calcline"><span class="mut">② ${L('1년 예산을 그 초로 나누면','Divide the yearly budget by it')}</span><br>${tot} ÷ ${nf(sec)}${L('초',' seconds')}<br>= <b>${M(ps)}</b></div></section>
+  <section class="sh-sec"><h3>🔁 ${L('다른 단위로 보면','In other units')}</h3><div class="kv"><div><span>${L('1분에','Per minute')}</span><b>${M(T*1e12/(sec/60))}</b></div><div><span>${L('1시간에','Per hour')}</span><b>${M(T*1e12/(sec/3600))}</b></div><div><span>${L('하루에','Per day')}</span><b>${M(T*1e12/days)}</b></div></div><p class="note">${L('실제로는 달마다 쓰는 양이 달라요. 크기를 느껴 보기 위한 값이에요.','Real spending varies month to month; this is just to feel the scale.')}</p></section>`;
+ }else if(k==='debt'){
+  const D=DEBT[year],debt=y.debt,pct=y.debtGdp,past=!D,gdp=D?D.gdp:Math.round(debt/pct*100),dsum=D?D.deficit+D.fin:0,mx=D?D.parts[0][5]:0;
+  h=infoHero(k,L('국가채무','National debt'),kj(debt),past?L(`${year}년 말 실제${year===2025?' (잠정)':''}`,`End-${year} actual${year===2025?' (prelim.)':''}`):L(`${year}년 말 예상`,`End-${year} estimate`),L('중앙정부와 지방정부가 앞으로 갚아야 할 빚이에요.','What central and local governments owe.'))+
+  `<section class="sh-sec"><h3>📏 ${L(`GDP의 ${pct.toFixed(1)}%는 무슨 뜻인가요`,`What does ${pct.toFixed(1)}% of GDP mean?`)}</h3><p class="say">${L(`GDP는 우리나라가 1년 동안 벌어들이는 돈의 합이에요. ${year}년 GDP는 약 ${kj(gdp)}${past?'이었어요':'으로 예상돼요'}. 나라 빚이 그중 ${pct.toFixed(1)}%만큼이라는 뜻이에요.`,`GDP is roughly what the whole country earns in a year, about ${kj(gdp)} in ${year}. The debt equals ${pct.toFixed(1)}% of that.`)}</p>
+  <div class="gbar"><i style="width:${pct}%"></i><span style="left:12px;color:#fff">${L('빚','Debt')} ${kj(debt,false)}</span><span style="right:12px;color:var(--mut)">GDP ${kj(gdp,false)}</span></div>
+  <p class="say">${L(`연봉 1억원인 집이 빚 ${nf(pct*100)}만원을 지고 있는 것과 비슷한 비율이에요.`,`Like a household earning ₩100M a year owing ₩${nf(pct)}M.`)}${year===2027?L(' 빚은 늘었지만 GDP가 더 빨리 늘어서 비율은 2026년 51.6%보다 내려갔어요.',' Debt grew, but GDP grew faster, so the ratio fell from 51.6% in 2026.'):''}</p></section>
+  ${past?'':`<section class="sh-sec"><h3>🗂️ ${L('어떤 빚인가요','What kind of debt')}</h3><p class="mut small" style="margin:0">${pick(D.basis,0)}</p>${D.parts.map(p=>{const hn=E()?p[4]:p[2];return `<div class="brow"><span class="nm"><span class="em" aria-hidden="true">${p[0]}</span><span>${E()?p[3]:p[1]}${hn?`<span class="hint">${hn}</span>`:''}</span></span><b>${kj(p[5])}</b><span class="track"><span class="bar" style="width:${(p[5]/mx*100).toFixed(2)}%"></span></span></div>`}).join('')}</section>
+  <section class="sh-sec"><h3>💳 ${L('무엇으로 갚나요','How it gets repaid')}</h3><div class="s2"><i style="flex:${D.deficit};background:var(--blue)"></i><i style="flex:${D.fin};background:color-mix(in srgb,var(--blue) 35%,var(--soft))"></i></div>
+  <div class="kv"><div><span><b style="color:var(--blue)">${L('세금으로 갚을 빚','Repaid with taxes')}</b><br><span class="mut small">${L('갚을 재산이 따로 없는 빚 (적자성 채무)','No matching assets (deficit-type debt)')}</span></span><b>${kj(D.deficit)}<br><span class="mut small">${Math.round(D.deficit/dsum*100)}%</span></b></div><div><span><b>${L('재산으로 갚을 수 있는 빚','Backed by assets')}</b><br><span class="mut small">${L('외화, 빌려준 돈 같은 재산이 있는 빚 (금융성 채무)','Matched by FX reserves or loans (financial debt)')}</span></span><b>${kj(D.fin)}<br><span class="mut small">${Math.round(D.fin/dsum*100)}%</span></b></div></div></section>`}
+  <section class="sh-sec"><h3>📊 ${L('연도별 나라빚','Debt year by year')}</h3><p class="mut small" style="margin:0">${L('2025년까지는 실제, 2026~2027년은 예상이에요. 단위 조원','Actual through 2025, estimates for 2026 and 2027. ₩ trillion')}</p>${ybars(YRS.map(v=>YR(v).debt))}</section>
+  <section class="sh-sec"><h3>🌏 ${L('누구에게 빌렸나요','Who lent it')}</h3><p class="say">${L('나라 빚은 대부분 국채를 팔아서 빌린 돈이에요. 2025년 말 기준 국채의 25.7%는 외국인이 갖고 있고, 나머지는 주로 국내 은행, 보험사, 연기금 같은 기관이 갖고 있어요.','Most of it is borrowed by selling government bonds. At end-2025 foreigners held 25.7%; the rest is mostly held by Korean banks, insurers and pension funds.')}</p></section>
+  <section class="sh-sec"><h3>👤 ${past?L('한 사람 몫','Per person'):L('한 사람 몫과 이자','Per person & interest')}</h3><div class="kv"><div><span>${L('국민 1인당 빚','Debt per person')}</span><b>${M(debt*1e12/P)}</b></div>${past?'':`<div><span>${L('1년 이자','Yearly interest')} (${pick(D.intrBasis,0)})</span><b>${kj(D.intr)}</b></div><div><span>${L('하루 이자','Interest per day')}</span><b>${M(D.intr*1e12/365)}</b></div>`}</div></section>`;
+ }
+ h+=`<section class="sh-sec"><details class="more"><summary>📚 ${L('출처','Sources')}</summary><p class="note">${INFO_SRC}</p></details></section>`;
+ $('shPos').textContent='';$('shBody').innerHTML=h;showSheet();
+}
+const INFOS=['total','per-person','per-second','debt'];
+function closeSheet(){if(sheet.hidden)return;sheet.hidden=true;document.body.style.overflow='';window.scrollTo(0,savedY)}
+function route(){const k=location.hash.slice(1);if(KEYS.includes(k)||INFOS.includes(k)){if(country!=='kr')setCountry('kr');KEYS.includes(k)?openSector(k):openInfo(k)}else closeSheet()}
+window.addEventListener('hashchange',route);
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!sheet.hidden)location.hash='list'});
+sheet.addEventListener('click',e=>{if(e.target===sheet)location.hash='list'});
+
+// ---------- state ----------
+function renderAll(){
+ applyStatic();renderHero();
+ $('krMain').hidden=country!=='kr';$('xMain').hidden=!CT[country];$('cmpMain').hidden=country!=='cmp';
+ $('assembly').hidden=year!==2027;
+ if(country==='kr'){renderRows();applyFind();renderCalc();renderDiverge();drawTrend()}
+ else if(country==='cmp')renderCmp();else renderX();
+ const k=location.hash.slice(1);if(!sheet.hidden){const st=sheet.scrollTop;if(KEYS.includes(k))openSector(k);else if(INFOS.includes(k))openInfo(k);sheet.scrollTop=st}
+}
+function setYear(y){if(y===year)return;year=y;save();renderAll()}
+function save(){try{localStorage.setItem('nara-lang',lang);localStorage.setItem('nara-year',String(year));localStorage.setItem('nara-country',country)}catch(e){}}
+function setCountry(c){country=c;save();renderAll()}
+$('langSeg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;lang=b.dataset.l;save();renderAll()});
+$('years').addEventListener('click',e=>{const b=e.target.closest('button[data-year]');if(b)setYear(Number(b.dataset.year))});
+sheet.addEventListener('click',e=>{const b=e.target.closest('[data-year]');if(b)setYear(Number(b.dataset.year))});
+$('ctabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;setCountry(b.dataset.c)});
+$('kpis').addEventListener('click',e=>{const b=e.target.closest('button[data-go]');if(!b)return;setCountry(b.dataset.go);window.scrollTo({top:0,behavior:'smooth'})});
+buildHay();renderAll();route();
+}
+</script>
+</body>
+</html>
