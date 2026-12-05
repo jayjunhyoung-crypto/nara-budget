@@ -245,6 +245,20 @@ footer{border-top:1px solid var(--line);font-size:14px;color:var(--mut)}
 .cr b{white-space:nowrap;text-align:right;font-variant-numeric:tabular-nums}
 .cr small{display:block;font-size:12px;color:var(--mut);font-weight:400;text-align:right}
 @media(max-width:600px){.cr{grid-template-columns:6.2em minmax(0,1fr) auto;font-size:14px}}
+.fy{max-width:760px;margin:0 0 clamp(24px,4vw,40px)}
+.fyg{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 12px;margin-top:10px}
+.fyn div{height:38px;display:flex;align-items:center;font-size:14px;font-weight:700;white-space:nowrap}
+.fyt{position:relative}
+.fyr{position:relative;height:38px}
+.fyr i{position:absolute;top:6px;bottom:6px;display:flex;align-items:center;gap:6px;padding:0 8px;border-radius:7px;background:color-mix(in srgb,var(--blue) 30%,var(--soft));color:var(--ink);font-style:normal;font-size:12px;font-weight:700;white-space:nowrap;overflow:hidden;font-variant-numeric:tabular-nums}
+.fyr i em{font-style:normal;font-weight:400;opacity:.8}
+.fyr.me i{background:var(--blue);color:#fff}
+.fyband{position:absolute;top:0;height:152px;left:33.333%;width:33.333%;border:1.5px dashed var(--red);border-radius:6px;background:color-mix(in srgb,var(--red) 7%,transparent)}
+.fyax{position:relative;height:22px;border-top:1px solid var(--line);margin-top:2px}
+.fyax span{position:absolute;top:4px;transform:translateX(-50%);font-size:11px;color:var(--mut);white-space:nowrap}
+.fyax span:first-child{transform:none}
+@media(max-width:600px){.fyax .sub{display:none}}
+.fykey{display:inline-block;width:14px;height:10px;border:1.5px dashed var(--red);border-radius:3px;margin-right:6px;vertical-align:-1px}
 </style>
 <main id="xMain" hidden>
 <section class="band">
@@ -266,6 +280,7 @@ footer{border-top:1px solid var(--line);font-size:14px;color:var(--mut)}
 <section class="band">
  <div class="wrap">
   <p class="lead mut" id="cmpLead" style="margin-top:0"></p>
+  <div class="cm fy" id="cmpFy"></div>
   <div class="cmpgrid" id="cmpGrid"></div>
  </div>
 </section>
@@ -547,7 +562,11 @@ const CT={
   src:[['싱가포르 재무부 2026 세입·세출 분석','MOF Singapore FY2026 analysis','https://isomer-user-content.by.gov.sg/137/1f5609f8-a729-4fdb-aa82-0ad22b6a3c32/fy2026_analysis_of_revenue_and_expenditure_2026.pdf'],['AMRO 싱가포르 정부 부채 분석','AMRO on Singapore’s public debt','https://www.amro-asia.org/?p=46814'],['인구 621만명 (2026년 6월)','Population 6.21 million (June 2026)','https://www.singstat.gov.sg/publication-resources/population-trends-2026']]}
 };
 // 비교용 지표: [한국, 미국, 일본, 싱가포르]
-const CMPS={gdpPct:[26.2,22.9,18.1,18.4],debtPct:[48.0,100,220,170],wel:[35.2,46.6,31.9,18.5],def:[8.8,12.4,7.3,16.1],intr:[4.9,15.4,10.7,0]};
+// 한국은 2026년 본예산 (727.9조, GDP 2,741.6조, 국가채무 51.6%, 복지 264.4조, 국방 67.7조, 이자 33.7조)
+const CMPS={gdpPct:[26.6,22.9,18.1,18.4],debtPct:[51.6,100,220,170],wel:[36.3,46.6,31.9,18.5],def:[9.3,12.4,7.3,16.1],intr:[4.6,15.4,10.7,0]};
+const KR26=727.9e12;
+// 회계연도: 2025년 10월을 0으로 센 시작 달, 길이 12개월
+const FYS={kr:[3,'2026.1~2026.12'],us:[0,'2025.10~2026.9'],jp:[6,'2026.4~2027.3'],sg:[6,'2026.4~2027.3']};
 const CKEY=['kr','us','jp','sg'];
 const cname=k=>k==='kr'?L('한국','Korea'):CT[k].name[E()?1:0];
 const cflag=k=>k==='kr'?'🇰🇷':CT[k].flag;
@@ -596,10 +615,10 @@ function renderHero(){
   $('kpis').innerHTML=k.map(([h,e,a,b,c])=>`<a class="kpi" href="#${h}"><span class="lab"><span class="em" aria-hidden="true">${e}</span>${a}</span><b>${b}</b><span>${c}</span></a>`).join('');
   $('heroSrc').textContent=L(`본예산 기준, ${year-1}년 12월 국회 확정. 연도나 그래프를 누르면 그해 예산으로 바뀌어요`,`Main budget passed in Dec ${year-1}. Tap a year or the chart to switch years`);
  }else if(country==='cmp'){
-  $('heroTitle').textContent=L('4개 나라 예산 한눈에 비교','Four countries’ budgets side by side');
-  const tot=k=>k==='kr'?825e12:CT[k].total*FX[CT[k].cur];
-  $('kpis').innerHTML=CKEY.map(k=>`<button type="button" class="kpi" data-go="${k}"><span class="lab"><span class="em" aria-hidden="true">${cflag(k)}</span>${cname(k)}</span><b>${Ma(tot(k))}</b><span>${L('1년 정부 지출 (원화)','Yearly spending in won')}</span></button>`).join('');
-  $('heroSrc').textContent=L('나라마다 회계연도와 예산 범위가 달라요. 아래에서 기준을 확인하세요','Fiscal years and budget scopes differ. See the notes below');
+  $('heroTitle').textContent=L('4개 나라 2026년 예산 한눈에 비교','Four countries’ 2026 budgets side by side');
+  const tot=k=>k==='kr'?KR26:CT[k].total*FX[CT[k].cur];
+  $('kpis').innerHTML=CKEY.map(k=>`<button type="button" class="kpi" data-go="${k}"><span class="lab"><span class="em" aria-hidden="true">${cflag(k)}</span>${cname(k)}</span><b>${k==='kr'?M(tot(k)):Ma(tot(k))}</b><span>${L('1년 정부 지출 (원화)','Yearly spending in won')}</span></button>`).join('');
+  $('heroSrc').textContent=L('모두 2026 회계연도 기준이에요. 나라마다 시작하는 달이 달라서 아래에 기간을 그려 뒀어요','All use fiscal year 2026. Each starts in a different month, so the periods are drawn below');
  }else{
   const c=CT[country];
   $('heroTitle').textContent=pick(c.title,0);
@@ -692,12 +711,18 @@ function renderX(){
 
 // ---------- comparison ----------
 function renderCmp(){
- const tot=k=>k==='kr'?825e12:CT[k].total*FX[CT[k].cur],pop=k=>k==='kr'?POP:CT[k].pop;
- $('cmpLead').textContent=L('같은 원화 기준으로 바꿔서 나란히 놓았어요. 한국은 2027년 확정 예산이에요','Converted to won and lined up. Korea uses its final 2027 budget');
+ const tot=k=>k==='kr'?KR26:CT[k].total*FX[CT[k].cur],pop=k=>k==='kr'?POP:CT[k].pop;
+ $('cmpLead').textContent=L('금액은 모두 원화로 바꿔서 나란히 놓았어요. 한국은 2026년 본예산이에요.','All amounts are converted to won. Korea uses its 2026 main budget.');
+ const fyKind=k=>k==='us'?L('실제 지출','actual'):L('예산','budget');
+ $('cmpFy').innerHTML=`<h3><span class="em" aria-hidden="true">📅</span>${L('나라마다 다른 회계연도','Different fiscal years')}</h3><p>${L('같은 "2026년"이라도 시작하는 달이 달라요','“2026” starts in a different month in each country')}</p>
+ <div class="fyg"><div class="fyn">${CKEY.map(k=>`<div>${cflag(k)} ${esc(cname(k))}</div>`).join('')}</div>
+ <div class="fyt"><span class="fyband" aria-hidden="true"></span>${CKEY.map(k=>`<div class="fyr${k==='kr'?' me':''}"><i style="left:${(FYS[k][0]/18*100).toFixed(3)}%;width:${(12/18*100).toFixed(3)}%">${FYS[k][1]} <em>${fyKind(k)}</em></i></div>`).join('')}
+ <div class="fyax">${[[0,"'25.10"],[3,"'26.1"],[6,"'26.4"],[9,"'26.7"],[12,"'26.10"],[15,"'27.1"]].map(([m,t])=>`<span${m%6?' class="sub"':''} style="left:${(m/18*100).toFixed(3)}%">${t}</span>`).join('')}</div></div></div>
+ <p class="note"><span class="fykey" aria-hidden="true"></span>${L('점선 칸은 네 나라 기간이 모두 겹치는 6개월(2026년 4~9월)이에요. 미국은 이미 끝난 해의 실제 지출이고, 나머지는 예산이에요.','The dashed box is the six months all four share (Apr to Sep 2026). The US figure is actual spending for a finished year; the others are budgets.')}</p>`;
  const block=(emo,t,sub,vals,fmt,suffix)=>{const mx=Math.max(...vals.map(v=>Math.abs(v)))||1;return `<div class="cm"><h3><span class="em" aria-hidden="true">${emo}</span>${t}</h3><p>${sub}</p>${CKEY.map((k,i)=>`<div class="cr${k==='kr'?' me':''}"><span>${cflag(k)} ${esc(cname(k))}</span><span class="track"><span class="bar" style="width:${(vals[i]/mx*100).toFixed(2)}%"></span></span><b>${fmt(vals[i],k)}${suffix?`<small>${suffix(k)}</small>`:''}</b></div>`).join('')}</div>`};
  const pct=v=>v.toFixed(1)+'%';
  $('cmpGrid').innerHTML=[
-  block('💰',L('1년 정부 지출','Yearly government spending'),L('원화로 바꾼 금액','In Korean won'),CKEY.map(tot),v=>Ma(v)),
+  block('💰',L('1년 정부 지출','Yearly government spending'),L('원화로 바꾼 금액','In Korean won'),CKEY.map(tot),(v,k)=>k==='kr'?M(v):Ma(v)),
   block('👤',L('국민 1인당','Per person'),L('지출 ÷ 인구','Spending ÷ population'),CKEY.map(k=>tot(k)/pop(k)),v=>M(v),k=>L('인구 ','')+popT(pop(k))),
   block('📊',L('GDP 대비 지출','Spending as % of GDP'),L('나라 경제 크기에 비해 얼마나 쓰나','How big spending is next to the economy'),CMPS.gdpPct,(v,k)=>(k==='jp'?'≈ ':'')+pct(v)),
   block('🧾',L('나라빚 (GDP 대비)','Government debt (% of GDP)'),L('빚 범위가 나라마다 달라요','Debt definitions differ by country'),CMPS.debtPct,(v,k)=>(k==='jp'||k==='sg'?'≈ ':'')+Math.round(v)+'%',k=>k==='sg'?L('대부분 투자용','mostly invested'):k==='kr'?L('국가채무','central+local'):k==='us'?L('민간 보유 국채','held by public'):L('일반정부 총부채','gross')),
@@ -706,7 +731,7 @@ function renderCmp(){
   block('💸',L('나랏빚 이자 비중','Share on debt interest'),L('전체 지출 중','Share of total spending'),CMPS.intr,(v,k)=>k==='sg'?L('없음','none'):pct(v))
  ].join('');
  $('cmpCavT').textContent=L('📖 비교할 때 주의할 점과 출처','📖 Caveats & sources');
- $('cmpCav').innerHTML=[[L('🇰🇷 한국','🇰🇷 Korea'),L('중앙정부 총지출(예산+기금). 복지는 보건·복지·고용 분야, 이자는 2027년 정부안 40조원 기준이에요.','Central government total spending (budget + funds). Welfare = health, welfare & jobs sector; interest uses the ₩40T proposal figure.')],[L('🇺🇸 미국','🇺🇸 US'),L('연방정부 실제 지출만이에요. 주정부와 지방정부 지출은 빠져요. 복지는 사회보장연금, 메디케어, 메디케이드 합계예요.','Federal outlays only; state and local spending excluded. Welfare = Social Security, Medicare and Medicaid.')],[L('🇯🇵 일본','🇯🇵 Japan'),L('일반회계만이라 연금 특별회계 등은 빠져요. GDP는 2026년 1~3월 연율 675조 6천억엔 기준, 빚 비율은 일반정부 총부채 약 220%예요.','General account only; pension special accounts excluded. GDP uses the ¥675.6T annualized Q1 2026 figure; debt is ~220% gross general government.')],[L('🇸🇬 싱가포르','🇸🇬 Singapore'),L('예산 규모(특별 이전 포함) 기준이에요. 복지는 보건부와 사회가족개발부 합계예요. 빚은 대부분 투자에 쓰여서 이자를 예산으로 내지 않아요.','Overall budget incl. special transfers. Welfare = MOH + MSF. Debt is mostly invested, so interest isn’t paid from the budget.')]].map(([a,b])=>`<div><b>${a}</b><p>${b}</p></div>`).join('');
+ $('cmpCav').innerHTML=[[L('🇰🇷 한국','🇰🇷 Korea'),L('2026년 본예산 기준 중앙정부 총지출(예산+기금)이에요. 복지는 보건·복지·고용 분야, 이자는 2026년 추경 기준 33조 7천억원이에요.','Central government total spending (budget + funds) in the 2026 main budget. Welfare = health, welfare & jobs sector; interest is ₩33.7T (2026 supplementary).')],[L('🇺🇸 미국','🇺🇸 US'),L('2025년 10월부터 2026년 9월까지 연방정부가 실제로 쓴 돈이에요. 주정부와 지방정부 지출은 빠져요. 복지는 사회보장연금, 메디케어, 메디케이드 합계예요.','Federal outlays only; state and local spending excluded. Welfare = Social Security, Medicare and Medicaid.')],[L('🇯🇵 일본','🇯🇵 Japan'),L('일반회계만이라 연금 특별회계 등은 빠져요. GDP는 2026년 1~3월 연율 675조 6천억엔 기준, 빚 비율은 일반정부 총부채 약 220%예요.','General account only; pension special accounts excluded. GDP uses the ¥675.6T annualized Q1 2026 figure; debt is ~220% gross general government.')],[L('🇸🇬 싱가포르','🇸🇬 Singapore'),L('예산 규모(특별 이전 포함) 기준이에요. 복지는 보건부와 사회가족개발부 합계예요. 빚은 대부분 투자에 쓰여서 이자를 예산으로 내지 않아요.','Overall budget incl. special transfers. Welfare = MOH + MSF. Debt is mostly invested, so interest isn’t paid from the budget.')]].map(([a,b])=>`<div><b>${a}</b><p>${b}</p></div>`).join('');
  $('cmpSrc').innerHTML=[[L('미국 CBO 2026 회계연도 결산','CBO FY2026 summary'),'https://www.cbo.gov/publication/61986'],[L('미국 지출의 GDP 대비 22.9% (CRFB)','US spending 22.9% of GDP (CRFB)'),'https://www.crfb.org/blogs/us-ran-2-trillion-deficit-last-year-we-estimate'],[L('일본 재무성 2026년도 예산','MOF Japan FY2026 budget'),'https://www.mof.go.jp/policy/budget/fiscal_condition/related_data/202604_00.pdf'],[L('일본 명목 GDP 675조 6천억엔','Japan nominal GDP ¥675.6T'),'https://lfb.mof.go.jp/kinki/content/006/00600180.pdf'],[L('일본·싱가포르 부채 비율 (AMRO)','Japan & Singapore debt ratios (AMRO)'),'https://www.amro-asia.org/?p=46814'],[L('싱가포르 2026 예산 분석','Singapore FY2026 budget analysis'),'https://isomer-user-content.by.gov.sg/137/1f5609f8-a729-4fdb-aa82-0ad22b6a3c32/fy2026_analysis_of_revenue_and_expenditure_2026.pdf'],[L('한국 2027 GDP 전망 (국회예산정책처)','Korea 2027 GDP outlook (NABO)'),'https://www.nabo.go.kr/board/file/down.do?fid=33319627'],[L('환율 2026년 12월 4일','Exchange rates, Dec 4, 2026'),'https://www.thekorean.today/62730']].map(([t,u])=>`<li><a href="${u}">${t}</a></li>`).join('');
 }
 
