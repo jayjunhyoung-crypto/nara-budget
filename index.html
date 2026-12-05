@@ -354,6 +354,41 @@ footer{border-top:1px solid var(--line);font-size:14px;color:var(--mut)}
  </div>
 </div>
 
+<style>
+.cm-wrap{max-width:760px}
+.cmf{display:grid;gap:10px;margin-top:18px}
+.cmf input,.cmf textarea{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;width:100%}
+.cmf input:focus,.cmf textarea:focus{outline:none;border-color:var(--blue)}
+.cmf textarea{min-height:110px;resize:vertical;line-height:1.6}
+.cmrow{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.cmsend{font:inherit;font-weight:800;font-size:16px;color:#fff;background:var(--blue);border:0;border-radius:12px;min-height:48px;padding:0 24px;cursor:pointer}
+.cmsend:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.cmmsg{font-size:14px;min-height:20px;margin:0}
+.cmmsg.err{color:var(--red)}
+.cmlist{margin-top:22px;border-top:1px solid var(--line)}
+.cmi{padding:14px 2px;border-bottom:1px solid var(--line)}
+.cmi b{font-size:15px}
+.cmi time{font-size:13px;color:var(--mut);margin-left:8px}
+.cmi p{margin:6px 0 0;white-space:pre-wrap;overflow-wrap:anywhere;font-size:15px;line-height:1.65}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+</style>
+<section class="band alt" id="talk">
+ <div class="wrap cm-wrap">
+  <h2 id="cmTitle"></h2>
+  <p class="lead mut" id="cmLead"></p>
+  <form class="cmf" id="cmForm" novalidate>
+   <div class="hp" aria-hidden="true"><input id="cmHp" tabindex="-1" autocomplete="off"></div>
+   <input id="cmNick" maxlength="20" autocomplete="nickname">
+   <textarea id="cmBody" maxlength="500"></textarea>
+   <div class="cmrow"><span class="mut small" id="cmCount">0 / 500</span><button class="cmsend" id="cmSend" type="submit"></button></div>
+   <p class="cmmsg" id="cmMsg" role="status" aria-live="polite"></p>
+  </form>
+  <p class="note" id="cmRule"></p>
+  <div class="cmlist" id="cmList"></div>
+  <button type="button" class="go" id="cmMore" hidden></button>
+ </div>
+</section>
+
 <footer class="band"><div class="wrap" id="foot"></div></footer>
 
 <script>
@@ -757,9 +792,68 @@ window.addEventListener('hashchange',route);
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!sheet.hidden)location.hash='list'});
 sheet.addEventListener('click',e=>{if(e.target===sheet)location.hash='list'});
 
+// ---------- comments (Supabase) ----------
+// 설정: Supabase 프로젝트 주소와 publishable(anon) 키. 비어 있으면 "곧 열려요"만 보여요.
+const SB_URL='';
+const SB_KEY='';
+const CM_PAGE='main';
+let CM=[],cmTotal=0,cmBusy=false,cmLoaded=false;
+const sbH=()=>{const h={apikey:SB_KEY};if(SB_KEY.startsWith('eyJ'))h.Authorization='Bearer '+SB_KEY;return h};
+function ago(t){const s=Math.max(0,(Date.now()-new Date(t))/1000);if(s<60)return L('방금','just now');if(s<3600)return L(`${Math.floor(s/60)}분 전`,`${Math.floor(s/60)}m ago`);if(s<86400)return L(`${Math.floor(s/3600)}시간 전`,`${Math.floor(s/3600)}h ago`);if(s<604800)return L(`${Math.floor(s/86400)}일 전`,`${Math.floor(s/86400)}d ago`);const d=new Date(t);return E()?d.toLocaleDateString('en-US',{year:'numeric',month:'short',day:'numeric'}):`${d.getFullYear()}년 ${d.getMonth()+1}월 ${d.getDate()}일`}
+function cmStatic(){
+ $('cmTitle').textContent=L('💬 의견 나누기','💬 Comments')+(cmTotal?` ${nf(cmTotal)}`:'');
+ $('cmLead').textContent=L('예산을 보고 든 생각이나 더 보고 싶은 내용을 남겨 주세요.','Share what you think, or what you’d like to see added.');
+ $('cmNick').placeholder=L('닉네임','Nickname');$('cmNick').setAttribute('aria-label',L('닉네임','Nickname'));
+ $('cmBody').placeholder=L('예) 국방 예산이 생각보다 크네요','e.g. Defense is bigger than I expected');$('cmBody').setAttribute('aria-label',L('의견','Comment'));
+ $('cmSend').textContent=cmBusy?L('남기는 중…','Posting…'):L('남기기','Post');
+ $('cmRule').textContent=L('서로 존중해 주세요. 욕설, 비방, 개인정보, 광고, 링크는 숨겨지거나 막혀요. 도배를 막으려고 접속 정보는 암호화한 값으로만 저장해요.','Please be respectful. Abuse, personal info, ads and links are hidden or blocked. To stop spam we store only a hashed form of your connection info.');
+ $('cmForm').hidden=!SB_URL;
+ if(!SB_URL)$('cmList').innerHTML=`<p class="empty">${L('댓글창은 곧 열려요.','Comments are coming soon.')}</p>`;
+}
+function cmRender(){
+ if(!SB_URL)return;
+ $('cmList').innerHTML=CM.length?CM.map(c=>`<div class="cmi"><b>${esc(c.nickname)}</b><time datetime="${esc(c.created_at)}">${ago(c.created_at)}</time><p>${esc(c.body)}</p></div>`).join(''):cmLoaded?`<p class="empty">${L('첫 의견을 남겨 주세요.','Be the first to comment.')}</p>`:'';
+ const left=cmTotal-CM.length;$('cmMore').hidden=left<=0;$('cmMore').textContent=L(`의견 더 보기 (${nf(left)}개)`,`Show more (${nf(left)})`);
+ cmStatic();
+}
+async function cmLoad(more){
+ if(!SB_URL)return;
+ try{
+  const r=await fetch(`${SB_URL}/rest/v1/comments?select=id,created_at,nickname,body&page=eq.${CM_PAGE}&order=created_at.desc&limit=20&offset=${more?CM.length:0}`,{headers:{...sbH(),Prefer:'count=exact'}});
+  if(!r.ok)throw new Error();
+  const rows=await r.json();cmTotal=Number((r.headers.get('content-range')||'').split('/')[1])||rows.length;
+  CM=more?CM.concat(rows):rows;cmLoaded=true;cmRender();
+ }catch(e){$('cmList').innerHTML=`<p class="empty">${L('의견을 불러오지 못했어요. 잠시 뒤에 다시 열어 주세요.','Couldn’t load comments. Try again later.')}</p>`}
+}
+const cmCount=()=>{$('cmCount').textContent=`${nf($('cmBody').value.length)} / 500`};
+$('cmBody').addEventListener('input',()=>{cmCount();$('cmMsg').textContent=''});
+$('cmNick').addEventListener('input',()=>{$('cmMsg').textContent=''});
+$('cmMore').addEventListener('click',()=>cmLoad(true));
+$('cmForm').addEventListener('submit',async e=>{
+ e.preventDefault();if(cmBusy||!SB_URL)return;
+ const nick=$('cmNick').value.trim(),body=$('cmBody').value.trim(),msg=$('cmMsg');msg.className='cmmsg err';
+ if($('cmHp').value)return;
+ if(!nick){msg.textContent=L('닉네임을 넣어 주세요.','Enter a nickname.');$('cmNick').focus();return}
+ if(body.length<2){msg.textContent=L('의견을 두 글자 이상 써 주세요.','Write at least 2 characters.');$('cmBody').focus();return}
+ if(/https?:\/\/|www\./i.test(body)){msg.textContent=L('링크는 남길 수 없어요.','Links aren’t allowed.');$('cmBody').focus();return}
+ let last=0;try{last=Number(localStorage.getItem('nara-cm-last'))||0}catch(_){}
+ if(Date.now()-last<30000){msg.textContent=L('잠시 뒤에 다시 남겨 주세요.','Please wait a moment.');return}
+ cmBusy=true;cmStatic();
+ try{
+  const r=await fetch(`${SB_URL}/rest/v1/comments`,{method:'POST',headers:{...sbH(),'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify({page:CM_PAGE,nickname:nick,body})});
+  if(!r.ok){let m='';try{m=(await r.json()).message||''}catch(_){}throw new Error(!E()&&/[가-힣]/.test(m)?m:'')}
+  try{localStorage.setItem('nara-cm-last',String(Date.now()));localStorage.setItem('nara-cm-nick',nick)}catch(_){}
+  $('cmBody').value='';cmCount();msg.className='cmmsg';msg.textContent=L('의견을 남겼어요.','Comment posted.');
+  await cmLoad(false);
+ }catch(err){msg.textContent=err.message||L('남기지 못했어요. 잠시 뒤에 다시 해 주세요.','Couldn’t post. Try again later.')}
+ cmBusy=false;cmStatic();
+});
+try{const n=localStorage.getItem('nara-cm-nick');if(n)$('cmNick').value=n}catch(_){}
+if(SB_URL){const io=new IntersectionObserver(es=>{if(es.some(x=>x.isIntersecting)){io.disconnect();cmLoad(false)}},{rootMargin:'600px'});io.observe($('talk'))}
+
 // ---------- state ----------
 function renderAll(){
- applyStatic();renderHero();
+ applyStatic();cmRender();cmStatic();renderHero();
  $('krMain').hidden=country!=='kr';$('xMain').hidden=!CT[country];$('cmpMain').hidden=country!=='cmp';
  $('assembly').hidden=year!==2027;
  if(country==='kr'){renderRows();applyFind();renderCalc();renderDiverge();drawTrend()}
