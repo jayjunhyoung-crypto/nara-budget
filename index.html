@@ -834,8 +834,8 @@ sheet.addEventListener('click',e=>{if(e.target===sheet)location.hash='list'});
 
 // ---------- comments (Supabase) ----------
 // 설정: Supabase 프로젝트 주소와 publishable(anon) 키. 비어 있으면 "곧 열려요"만 보여요.
-const SB_URL='';
-const SB_KEY='';
+const SB_URL='https://nmhogowsmlybknfvsbnw.supabase.co';
+const SB_KEY='sb_publishable_O602R2qmR1VbtXyyyV1eoQ_hfvfja5f';
 const CM_PAGE='main';
 let CM=[],cmTotal=0,cmBusy=false,cmLoaded=false;
 const sbH=()=>{const h={apikey:SB_KEY};if(SB_KEY.startsWith('eyJ'))h.Authorization='Bearer '+SB_KEY;return h};
