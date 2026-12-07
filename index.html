@@ -103,7 +103,7 @@ a.kpi .lab::after,button.kpi .lab::after{content:" ›";opacity:.7}
   </div>
   <nav class="ctabs" id="ctabs" aria-label="나라"></nav>
   <div class="years" id="years" role="group" aria-label="연도"></div>
-  <h1 id="heroTitle">2027년 나라살림 825조원, 10년 만에 두 배</h1>
+  <h1 id="heroTitle">2027년 나라살림 825조원</h1>
   <div class="kpis" id="kpis"></div>
   <div class="fig" id="trendFig"><svg id="trendSvg"></svg><div class="tip" id="trendTip"></div></div>
   <p class="src" id="heroSrc"></p>
@@ -621,7 +621,7 @@ function renderHero(){
   const y=YR(year),d=y.total-y.prev,perSec=y.total*1e12/secsY(year),P=popY(year);
   $('years').innerHTML=YRS.map(v=>`<button type="button" data-year="${v}" aria-pressed="${v===year}">${v}</button>`).join('');
   {const yb=$('years'),b=yb.querySelector('[aria-pressed=true]');if(b)yb.scrollLeft=Math.max(0,b.offsetLeft-yb.clientWidth/2+b.offsetWidth/2)}
-  $('heroTitle').textContent=year===2027?L('2027년 나라살림 825조원, 10년 만에 두 배','Korea’s 2027 budget: ₩825 trillion, double 10 years ago'):L(`${year}년 나라살림 ${kj(y.total)}`,`Korea’s ${year} budget: ${kj(y.total)}`);
+  $('heroTitle').textContent=year===2027?L('2027년 나라살림 825조원','Korea’s 2027 budget: ₩825 trillion'):L(`${year}년 나라살림 ${kj(y.total)}`,`Korea’s ${year} budget: ${kj(y.total)}`);
   const k=[['total','💰',L('정부 총지출','Total spending'),kj(y.total),L('작년보다 ▲ ','Up ')+kj(d,false)],['per-person','👤',L('국민 1인당 나라 예산','Budget per person'),M(y.total*1e12/P),`${kj(y.total)} ÷ ${popT(P)}`],['per-second','⏱️',L('정부가 1초에 쓰는 돈','Spent per second'),M(perSec),`${kj(y.total)} ÷ <span style="white-space:nowrap">${L(`1년(${kor(secsY(year))}초)`,`1 year (${(secsY(year)/1e6).toFixed(1)}M sec)`)}</span>`],['debt','🧾',L('국가채무','National debt'),kj(y.debt),L(`GDP의 ${y.debtGdp.toFixed(1)}%`,`${y.debtGdp.toFixed(1)}% of GDP`)]];
   $('kpis').innerHTML=k.map(([h,e,a,b,c])=>`<a class="kpi" href="#${h}"><span class="lab"><span class="em" aria-hidden="true">${e}</span>${a}</span><b>${b}</b><span>${c}</span></a>`).join('');
   $('heroSrc').textContent=L(`본예산 기준, ${year-1}년 12월 국회 확정. 연도나 그래프를 누르면 그해 예산으로 바뀌어요`,`Main budget passed in Dec ${year-1}. Tap a year or the chart to switch years`);
