@@ -602,8 +602,8 @@ function applyStatic(){
  $('calcUnit').textContent=L('원','₩');
  $('presets').innerHTML=[1e6,3e6,1e7,3e7].map(v=>`<button type="button" data-v="${v}">${E()?'₩'+nf(v/1e6)+'M':kor(v)+'원'}</button>`).join('');
  $('calcNote').textContent=L('분야 비중대로 나눈 어림셈이에요.','A rough split by each sector’s share.');
- $('asmTitle').textContent=L('🏛️ 국회가 고친 예산','🏛️ How the National Assembly changed it');
- $('asmLead').textContent=L('정부안 820조 9천억원이 825조원으로 확정됐어요','The ₩820.9T proposal was finalized at ₩825.0T');
+ $('asmTitle').textContent=L('🏛️ 2027년 예산, 국회가 고친 부분','🏛️ How the Assembly changed the 2027 budget');
+ $('asmLead').textContent=L('정부가 2026년 9월 초에 낸 안은 820조 9천억원이었어요. 국회가 석 달 동안 심사해서 일부는 깎고 일부는 더한 뒤 12월 2일 825조원으로 확정했어요.','The government proposed ₩820.9T in early Sep 2026. After three months of review, the National Assembly cut some items, added others, and passed ₩825.0T on Dec 2.');
  $('asmFacts').innerHTML=`<div><b class="dn">−${M(6.2e12,'KRW',false)}</b><span>${L('깎은 돈','Cut')}</span></div><div><b class="up">+${M(10.3e12,'KRW',false)}</b><span>${L('더한 돈','Added')}</span></div>`;
  $('asmLegend').innerHTML=`<span style="--c:var(--red)">${L('늘어난 분야','Increased')}</span><span style="--c:var(--blue)">${L('줄어든 분야','Decreased')}</span>`;
  $('asmNote').textContent=L('외교·통일은 확정치 확인 전이라 뺐어요.','Diplomacy & unification left out (final figure not yet confirmed).');
